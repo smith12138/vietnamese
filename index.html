@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>越南语一年学习计划</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f5f5f7; --card:#ffffff; --line:#e8e8ed; --text:#1d1d1f; --soft:#6e6e73;
+  --acc:#0a66e0; --acc-tint:#eaf2fe; --tile:#f5f5f7;
+  --font:"Be Vietnam Pro","PingFang SC","HarmonyOS Sans SC","Microsoft YaHei","Noto Sans SC",-apple-system,"Segoe UI",Roboto,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root{
+  --bg:#000000; --card:#1c1c1e; --line:#2f2f33; --text:#f5f5f7; --soft:#a1a1a6;
+  --acc:#5aa5ff; --acc-tint:#13263f; --tile:#2a2a2d;
+}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 var(--font);-webkit-font-smoothing:antialiased}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+a{color:var(--acc)}
+
+/* 顶栏 */
+.bar{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 82%,transparent);-webkit-backdrop-filter:saturate(180%) blur(18px);backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line)}
+.bar .in{max-width:960px;margin:0 auto;padding:10px 20px;display:flex;align-items:center;gap:18px}
+.bar .name{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;font-size:15px}
+.prog{flex:1;min-width:60px;display:flex;align-items:center;gap:12px;color:var(--soft);font-size:13px;white-space:nowrap}
+.prog .track{flex:1;height:6px;border-radius:99px;background:var(--line);min-width:30px;overflow:hidden}
+.prog .fill{height:100%;border-radius:99px;background:var(--acc);width:0;transition:width .3s}
+.lang{display:flex;flex:none;background:var(--line);border-radius:99px;padding:3px}
+.lang button{border:0;background:transparent;padding:5px 14px;border-radius:99px;cursor:pointer;font-weight:500;font-size:13.5px;color:var(--soft)}
+.lang button[aria-pressed=true]{background:var(--card);color:var(--text);font-weight:600}
+@media (max-width:620px){.bar .name{display:none}.bar .in{padding:10px 14px;gap:12px}}
+
+/* 目录 */
+.toc{max-width:960px;margin:0 auto;padding:18px 20px 4px;display:flex;gap:8px;flex-wrap:wrap;font-size:14px}
+.toc a{text-decoration:none;color:var(--soft);background:var(--card);padding:5px 14px;border-radius:99px}
+.toc a:hover{color:var(--acc)}
+@media (max-width:620px){.toc{padding:14px 14px 2px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.toc a{white-space:nowrap}}
+
+/* 卡片 */
+.wrap{max-width:960px;margin:0 auto;padding:14px 20px 90px;display:grid;grid-template-columns:minmax(0,1fr);gap:20px}
+.sheet{background:var(--card);border-radius:24px;padding:44px 48px 46px}
+@media (max-width:620px){.wrap{padding:12px 12px 70px;gap:14px}.sheet{border-radius:20px;padding:26px 20px 28px}}
+h1{margin:0;font-size:clamp(32px,6vw,54px);line-height:1.12;font-weight:700;letter-spacing:-.025em}
+h2{margin:0 0 6px;font-size:clamp(23px,3.4vw,30px);line-height:1.25;font-weight:700;letter-spacing:-.015em}
+h3{margin:34px 0 4px;font-size:17px;font-weight:600;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+p{margin:10px 0;max-width:66ch}
+.lead{font-size:clamp(17px,2.2vw,20px);line-height:1.55;color:var(--soft);max-width:54ch;margin-top:14px}
+.note{color:var(--soft);font-size:14px}
+.wk{background:var(--acc-tint);color:var(--acc);font-size:12.5px;font-weight:600;padding:2px 11px;border-radius:99px}
+
+/* 六个声调 */
+.tones{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin:34px 0 12px}
+.tone{border:0;background:var(--tile);border-radius:18px;padding:18px 6px 16px;text-align:center;cursor:pointer;min-width:0;transition:background .15s}
+.tone:hover,.tone.on{background:var(--acc-tint)}
+.tone b{display:block;font-size:clamp(30px,5vw,46px);line-height:1.3;font-weight:600;letter-spacing:-.01em}
+.tone svg{display:block;width:100%;max-width:96px;height:auto;margin:4px auto 10px}
+.tone svg path{fill:none;stroke:var(--acc);stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.tone svg line{display:none}
+.tone .n{display:block;font-weight:600;font-size:14px}
+.tone .m{display:block;color:var(--soft);font-size:13px;line-height:1.4}
+@media (max-width:620px){.tones{grid-template-columns:repeat(3,1fr);gap:8px}}
+
+/* 控制条 */
+.ctl{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin-top:26px}
+.ctl label{color:var(--soft);font-size:14px}
+.ctl input[type=date]{margin-left:8px;padding:6px 12px;border:1px solid var(--line);border-radius:10px;background:var(--card);color-scheme:light dark}
+.ctl .today{font-weight:600;font-size:14px;background:var(--acc-tint);color:var(--acc);padding:5px 14px;border-radius:99px}
+.btn{border:0;background:transparent;padding:5px 4px;cursor:pointer;font-size:14px;color:var(--soft)}
+.btn:hover{color:var(--acc)}
+
+/* 路线 */
+.road{list-style:none;margin:22px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.road li{background:var(--tile);border-radius:18px}
+.road a{display:block;padding:18px 18px 20px;text-decoration:none;color:inherit;height:100%}
+.road li:hover{background:var(--acc-tint)}
+.road .w{color:var(--acc);font-weight:600;font-size:13px;display:block}
+.road .t{font-weight:700;font-size:18px;display:block;margin:4px 0 4px;line-height:1.3}
+.road .g{color:var(--soft);font-size:14px;line-height:1.5;display:block}
+@media (max-width:760px){.road{grid-template-columns:1fr 1fr}}
+
+/* 列表行 */
+.rows{margin:10px -14px 0;padding:0;list-style:none}
+.row{position:relative;padding:14px 14px 14px 60px;border-radius:14px}
+.row+.row::before{content:"";position:absolute;left:60px;right:14px;top:0;border-top:1px solid var(--line)}
+.row.now{background:var(--acc-tint)}
+.row.now::before,.row.now+.row::before{display:none}
+.row.off .tt{color:var(--soft);font-weight:500}
+.mg{position:absolute;left:10px;top:14px;width:42px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11.5px;line-height:1.2;color:var(--soft);font-variant-numeric:tabular-nums;cursor:pointer}
+.mg input,.chk input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1.5px solid #c7c7cc;border-radius:50%;background:var(--card);cursor:pointer;display:grid;place-content:center;flex:none;transition:background .15s,border-color .15s}
+.mg input:hover,.chk input:hover{border-color:var(--acc)}
+.mg input:checked,.chk input:checked{background:var(--acc);border-color:var(--acc)}
+.mg input:checked::after,.chk input:checked::after{content:"";width:10px;height:5px;border-left:2.2px solid #fff;border-bottom:2.2px solid #fff;transform:rotate(-47deg) translate(1px,-1px)}
+.row .tt{font-weight:600}
+.row .dt{color:var(--soft);font-size:13px;margin-left:10px;white-space:nowrap;font-weight:400}
+.row.done .tt{color:var(--soft)}
+.drill{margin-top:4px;line-height:1.9}
+.say{border:0;background:transparent;padding:1px 5px;margin:0 -5px;border-radius:7px;cursor:pointer;color:var(--acc);font-weight:500;text-align:left}
+.say:hover,.say.on{background:var(--acc-tint)}
+.row.now .say:hover,.row.now .say.on{background:var(--card)}
+.sep{color:var(--line);margin:0 8px}
+
+/* 例句 */
+.ph{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:6px 28px}
+.ph li{padding:3px 0}
+.ph .say{font-size:16.5px}
+.ph .zh{display:block;color:var(--soft);font-size:14px}
+
+/* 每晚流程 */
+.night{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:22px 0 18px}
+.night div{background:var(--tile);border-radius:18px;padding:18px 18px 20px}
+.night .min{font-size:34px;font-weight:700;line-height:1.1;letter-spacing:-.02em;display:block}
+.night .min small{font-size:14px;font-weight:500;margin-left:4px;color:var(--soft);letter-spacing:0}
+.night .h{font-weight:600;display:block;margin-top:8px}
+.night p{font-size:14px;margin:4px 0 0;color:var(--soft);line-height:1.55}
+.night .who{display:inline-block;margin-top:12px;font-size:12.5px;font-weight:500;padding:1px 10px;border-radius:99px;background:var(--card);color:var(--soft)}
+.night .who.two{background:var(--acc);color:#fff}
+@media (max-width:760px){.night{grid-template-columns:1fr 1fr}}
+
+ol.steps,ol.plain,ul.plain{margin:12px 0 0;padding-left:22px;max-width:66ch}
+ol.steps li,ol.plain li,ul.plain li{padding:4px 0}
+ol.steps li::marker{color:var(--acc);font-weight:600}
+ul.plain li::marker{color:#c7c7cc}
+.scroll{overflow-x:auto;margin-top:8px}
+table{border-collapse:collapse;width:100%;min-width:520px}
+th,td{text-align:left;padding:10px 16px 10px 0;border-top:1px solid var(--line);vertical-align:top}
+thead th{border-top:0;font-size:13px;color:var(--soft);font-weight:500;padding-bottom:6px}
+td.k{font-weight:600;font-size:18px;white-space:nowrap}
+td.k .say{font-weight:600}
+td.ex{white-space:nowrap}
+.tests{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:20px}
+@media (max-width:760px){.tests{grid-template-columns:1fr}}
+.tests>div{background:var(--tile);border-radius:18px;padding:18px 20px 16px}
+.tests h3{margin:0 0 8px}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:6px 0;cursor:pointer;font-size:15px}
+.chk input{width:22px;height:22px;margin-top:1px}
+dl.fix{margin:16px 0 0;display:grid;grid-template-columns:minmax(150px,250px) 1fr;gap:0 28px}
+dl.fix dt,dl.fix dd{margin:0;padding:14px 0;border-top:1px solid var(--line)}
+dl.fix dt{font-weight:600}
+dl.fix dd{color:var(--soft)}
+@media (max-width:620px){dl.fix{grid-template-columns:1fr}dl.fix dd{border-top:0;padding-top:0;margin-top:-8px}}
+footer{color:var(--soft);font-size:13px;text-align:center;padding:0 20px 40px;margin-top:-50px}
+</style>
+</head>
+<body>
+<div class="bar"><div class="in">
+  <span class="name" id="barname"></span>
+  <div class="prog"><div class="track"><div class="fill" id="fill"></div></div><span id="progtxt"></span></div>
+  <div class="lang" role="group" aria-label="语言 / Ngôn ngữ">
+    <button data-l="0" lang="zh-CN">中文</button><button data-l="1" lang="vi">Tiếng Việt</button>
+  </div>
+</div></div>
+<nav class="toc" id="toc"></nav>
+<main class="wrap" id="app"></main>
+<footer id="foot"></footer>
+
+<script>
+/* 每条文案都是 [中文, Tiếng Việt] */
+const UI={
+  title:["越南语一年学习计划","Kế hoạch học tiếng Việt trong một năm"],
+  lead:["给母语是中文、住在胡志明市、每晚下班后学 60–90 分钟的人。发音和对话跟家里说越南语的人一对一练。",
+        "Dành cho người nói tiếng Trung, sống ở TP. Hồ Chí Minh, mỗi tối học 60–90 phút sau giờ làm. Phát âm và hội thoại luyện một kèm một với người nhà nói tiếng Việt."],
+  toneCap:["同一个音节 ma，六个声调，六个意思。点一下可以听。","Cùng một âm tiết “ma”, sáu thanh điệu, sáu nghĩa. Bấm vào để nghe."],
+  tts:["朗读用的是设备自带的越南语语音，多为北方口音，只作参考，发音以真人为准。设备没有越南语语音时不会出声。",
+       "Giọng đọc là giọng tiếng Việt có sẵn trên thiết bị, thường là giọng Bắc, chỉ để tham khảo; phát âm chuẩn thì theo người thật. Thiết bị không có giọng tiếng Việt thì sẽ không phát ra tiếng."],
+  start:["开始日期","Ngày bắt đầu"],
+  reset:["清空打卡记录","Xóa hết đánh dấu"], reset2:["再点一次确认","Bấm lần nữa để xác nhận"],
+  saved:["打卡记录只保存在这台设备的浏览器里。","Phần đánh dấu chỉ lưu trong trình duyệt của thiết bị này."],
+  done:["已完成","Đã xong"],
+  self:["自己","Tự học"], two:["两个人","Hai người"], min:["分钟","phút"],
+  day:["第 {n} 天","Ngày {n}"], week:["第 {n} 周","Tuần {n}"], weeks:["第 {a}–{b} 周","Tuần {a}–{b}"],
+  todayIs:["今天是第 {n} 天","Hôm nay là ngày thứ {n}"], before:["还有 {n} 天开始","Còn {n} ngày nữa là bắt đầu"], after:["一年计划已走完","Đã đi hết kế hoạch một năm"],
+  ex:["例","Ví dụ"], letter:["字母","Chữ"], hint:["怎么读","Cách đọc"], word:["称呼","Từ xưng hô"], use:["什么时候用","Khi nào dùng"],
+  foot:["页面内容是学习安排，不是教材。读音以教你的人为准。","Trang này là kế hoạch học, không phải giáo trình. Cách đọc thì theo người dạy."]
+};
+const NAV=[["road","路线","Lộ trình"],["rules","两人约定","Quy ước"],["night","每晚流程","Mỗi tối"],["p1","发音","Phát âm"],["p2","生存场景","Tình huống"],["p3","日常对话","Giao tiếp"],["p4","工作","Công việc"],["ref","发音速查","Bảng tra"],["test","阶段测试","Kiểm tra"],["fix","卡住时","Khi bị kẹt"]];
+
+const TONES=[
+ ["ma","平声","thanh ngang","鬼","con ma","M6 18 L94 18",""],
+ ["má","锐声","thanh sắc","妈妈（南部）","mẹ (miền Nam)","M6 36 Q52 34 94 8",""],
+ ["mà","玄声","thanh huyền","但是","nhưng mà","M6 34 L94 52",""],
+ ["mả","问声","thanh hỏi","坟墓","ngôi mộ","M6 30 C34 62 60 58 94 22",""],
+ ["mã","跌声","thanh ngã","代码","mã số","M6 30 C34 62 60 58 94 22","5 6"],
+ ["mạ","重声","thanh nặng","秧苗","cây mạ","M6 38 L44 56",""]
+];
+
+const ROAD=[
+ ["p1",1,4,"发音","Phát âm","看到任何一个词都能读出来","Nhìn chữ nào cũng đọc được"],
+ ["p2",5,12,"生存场景","Tình huống thiết yếu","独立点餐、打车、买东西","Tự gọi món, đi xe, mua đồ"],
+ ["p3",13,24,"日常对话","Giao tiếp hằng ngày","连续闲聊 10 分钟","Trò chuyện liên tục 10 phút"],
+ ["p4",25,48,"工作越南语","Tiếng Việt công việc","谈报价、交期和付款","Bàn về báo giá, giao hàng, thanh toán"]
+];
+
+const RULES=[
+ ["固定时间。每晚同一个时间一对一 30 分钟，这段时间只说越南语。","Giờ cố định. Mỗi tối học một kèm một 30 phút vào cùng một giờ, trong lúc đó chỉ nói tiếng Việt."],
+ ["内容按这份计划走，教的人只负责示范和纠正，不用备课。","Nội dung theo kế hoạch này; người dạy chỉ cần đọc mẫu và sửa lỗi, không phải soạn bài."],
+ ["发音阶段读错就立刻重读；对话阶段等说完再纠正。","Giai đoạn phát âm: đọc sai thì đọc lại ngay. Giai đoạn hội thoại: để nói hết câu rồi mới sửa."],
+ ["示范时读慢一点，每个音读三遍，照平时的南部口音读。","Khi đọc mẫu thì đọc chậm, mỗi âm ba lần, cứ đọc theo giọng miền Nam thường ngày."],
+ ["一次不超过 40 分钟。短一点才能天天坚持。","Mỗi buổi không quá 40 phút. Ngắn thì mới duy trì được mỗi ngày."],
+ ["出门点餐、买东西时让学的人先开口，说不下去再帮忙。","Ra ngoài gọi món, mua đồ thì để người học nói trước, bí quá mới giúp."]
+];
+
+const NIGHT=[
+ [15,"复习","Ôn tập","Anki 卡片，加上昨天读错的音。","Thẻ Anki và những âm đọc sai hôm qua.",0],
+ [30,"新内容","Bài mới","自学当天的内容，跟着录音读。","Tự học bài hôm nay, đọc theo bản ghi âm.",0],
+ [30,"一对一","Một kèm một","读给对方听，纠音，再用这些句子对话。","Đọc cho người dạy nghe, sửa âm, rồi hội thoại bằng các câu đó.",1],
+ [15,"收尾","Tổng kết","把纠正过的句子录下来，记下错音，做成卡片。","Ghi âm các câu đã được sửa, ghi lại âm sai, làm thẻ."  ,0]
+];
+const NIGHT_NOTES=[
+ ["累的时候做 30 分钟版本：10 分钟复习，20 分钟一对一。不要整天空掉。","Hôm nào mệt thì học bản 30 phút: 10 phút ôn tập, 20 phút một kèm một. Đừng bỏ trống cả ngày."],
+ ["一周的节奏：前五天学新内容，第六天复习和小测，第七天休息。","Nhịp một tuần: năm ngày đầu học bài mới, ngày thứ sáu ôn tập và kiểm tra nhỏ, ngày thứ bảy nghỉ."],
+ ["要准备的东西：手机录音、一个笔记本、Anki、一本入门教材（第 5 周起用）。","Cần chuẩn bị: điện thoại để ghi âm, một cuốn sổ, Anki, một cuốn giáo trình nhập môn (dùng từ tuần 5)."]
+];
+
+const STEPS=[
+ ["听。请对方把当天的音每个读三遍，用手机录下来。","Nghe. Nhờ người dạy đọc mỗi âm của hôm nay ba lần, ghi âm bằng điện thoại."],
+ ["模仿。放一个，跟一个，把自己的声音也录下来对比。","Bắt chước. Nghe một âm, đọc theo một âm, ghi âm giọng mình để so sánh."],
+ ["听辨。对方打乱顺序读，你说出是哪个音。听不出区别就不可能读对。","Nghe phân biệt. Người dạy đọc lộn xộn, người học nói đó là âm nào. Không nghe ra khác nhau thì không thể đọc đúng."],
+ ["换音节。同样的声调或声母，换到别的音节上再读一遍。","Đổi âm tiết. Cùng thanh hoặc cùng phụ âm đó, đọc lại với âm tiết khác."],
+ ["记错音。把读不准的记在本子上，明天从这几个开始。","Ghi âm sai. Ghi vào sổ những âm đọc chưa chuẩn, ngày mai bắt đầu từ đó."]
+];
+
+/* 第 1–4 周：[中文, Tiếng Việt, 练习内容, 类型] 类型 1=复习 2=休息 */
+const P1=[
+ {w:1,zh:"声调和单元音",vi:"Thanh điệu và nguyên âm đơn",d:[
+  ["平声、锐声、玄声","Thanh ngang, sắc, huyền","ma · má · mà · ba · bá · bà · la · lá · là"],
+  ["问声、跌声、重声","Thanh hỏi, ngã, nặng","mả · mã · mạ · bả · bã · bạ"],
+  ["六个声调连读和听辨","Đọc liền sáu thanh và nghe phân biệt","ma má mà mả mã mạ · ca cá cà cả cã cạ · ta tá tà tả tã tạ"],
+  ["元音 a ă â、e ê、i","Nguyên âm a ă â, e ê, i","an · ăn · ân · me · mê · mi"],
+  ["元音 o ô ơ、u ư","Nguyên âm o ô ơ, u ư","bo · bô · bơ · tu · tư · cô · cơ"],
+  ["复习和小测：听辨 20 个音，对 16 个算过关","Ôn tập và kiểm tra: nghe 20 âm, đúng 16 là đạt","",1],
+  ["休息。出门时留意招牌上的声调符号","Nghỉ. Ra đường thì để ý dấu thanh trên bảng hiệu","",2]]},
+ {w:2,zh:"声母",vi:"Phụ âm đầu",d:[
+  ["b、m、ph、v","b, m, ph, v","ba · má · phở · và · vui"],
+  ["đ 和 d，t 和 th","đ và d, t và th","đi · dì · ta · tha · tôi · thôi · đá · dạ"],
+  ["n、l、nh、ng","n, l, nh, ng","na · la · nhà · nho · nga · ngủ · nghe · nghỉ"],
+  ["c k qu、kh、g gh、h","c k qu, kh, g gh, h","cá · kẻ · quá · khó · khi · gà · ghế · hai"],
+  ["ch 和 tr，x 和 s，r","ch và tr, x và s, r","cha · tra · chè · tre · xa · sa · xe · sữa · ra · rồi"],
+  ["复习和小测：读 30 个“声母＋元音＋声调”的组合","Ôn tập và kiểm tra: đọc 30 tổ hợp phụ âm đầu, nguyên âm và thanh","",1],
+  ["休息。试着读菜单上的字","Nghỉ. Thử đọc chữ trên thực đơn","",2]]},
+ {w:3,zh:"韵尾和复合元音",vi:"Âm cuối và nguyên âm đôi",d:[
+  ["鼻音韵尾 -m -n -ng -nh","Âm cuối mũi -m -n -ng -nh","cam · lan · mang · anh · xanh · không"],
+  ["塞音韵尾 -p -t -c -ch，做出口型就收住","Âm cuối tắc -p -t -c -ch, khép lại không bật hơi","đẹp · tốt · các · sách · một · thích"],
+  ["复合元音 ia iê、ua uô、ưa ươ","Nguyên âm đôi ia iê, ua uô, ưa ươ","bia · tiền · mua · uống · mưa · nước · được"],
+  ["ai ay ây、ao au âu、oi ôi ơi","Vần ai ay ây, ao au âu, oi ôi ơi","hai · hay · đây · sao · sau · đâu · tôi · ơi"],
+  ["整词拼读：路名、菜名、人名","Đọc cả từ: tên đường, tên món, tên người","phở bò · bánh mì · cà phê · Nguyễn · Sài Gòn · đường"],
+  ["复习和小测：读一段 50 字的陌生文字","Ôn tập và kiểm tra: đọc một đoạn 50 chữ chưa từng thấy","",1],
+  ["休息","Nghỉ","",2]]},
+ {w:4,zh:"第一批句子",vi:"Những câu đầu tiên",d:[
+  ["问候和应答","Chào hỏi và đáp lời","Xin chào · Cảm ơn · Xin lỗi · Dạ · Không"],
+  ["数字 0–10","Số 0–10","không · một · hai · ba · bốn · năm · sáu · bảy · tám · chín · mười"],
+  ["数字 11 到百万，报价钱","Số từ 11 đến triệu, nói giá tiền","mười một · hai mươi · một trăm · một ngàn · một triệu"],
+  ["点餐","Gọi món","Em ơi! · Cho anh một ly cà phê sữa đá · Ít đường · Mang về"],
+  ["问价和结账","Hỏi giá và tính tiền","Cái này bao nhiêu tiền? · Tính tiền"],
+  ["实战：独立点一次咖啡并结账，回家复盘","Thực hành: tự gọi cà phê và tính tiền, về nhà xem lại","",1],
+  ["第一次阶段测试","Kiểm tra giai đoạn 1","",1]]}
+];
+
+/* 第 5–12 周：例句 [Tiếng Việt, 中文] */
+const P2=[
+ [5,"自我介绍","Giới thiệu bản thân",[["Tôi tên là …","我叫……"],["Tôi là người Trung Quốc.","我是中国人。"],["Tôi sống ở Sài Gòn.","我住在西贡。"],["Tôi đang học tiếng Việt.","我在学越南语。"],["Anh tên gì?","你叫什么？（问男性）"],["Rất vui được gặp anh.","很高兴认识你。"]]],
+ [6,"吃饭","Ăn uống",[["Cho anh xem thực đơn.","给我看一下菜单。"],["Cho anh một tô phở bò.","给我一碗牛肉粉。"],["Không cay.","不要辣。"],["Đừng bỏ ngò.","别放香菜。"],["Ngon quá!","太好吃了！"],["Cho anh thêm một ly trà đá.","再给我一杯冰茶。"]]],
+ [7,"出行","Đi lại",[["Cho anh đến địa chỉ này.","送我到这个地址。"],["Đi thẳng.","直走。"],["Quẹo trái. Quẹo phải.","左转。右转。"],["Dừng ở đây.","在这里停。"],["Còn bao xa?","还有多远？"],["Bao lâu thì tới?","多久到？"]]],
+ [8,"买东西","Mua sắm",[["Cái này bao nhiêu tiền?","这个多少钱？"],["Mắc quá!","太贵了！"],["Bớt chút được không?","便宜一点行吗？"],["Có size lớn hơn không?","有大一号的吗？"],["Anh lấy cái này.","我要这个。"],["Chuyển khoản được không?","可以转账吗？"]]],
+ [9,"时间和约定","Thời gian và hẹn gặp",[["Bây giờ là mấy giờ?","现在几点？"],["Hôm qua, hôm nay, ngày mai.","昨天、今天、明天。"],["Thứ Hai, thứ Ba, Chủ nhật.","周一、周二、周日。"],["Mấy giờ mình gặp nhau?","我们几点见？"],["Bảy giờ tối nhé.","晚上七点吧。"],["Anh tới trễ mười phút.","我晚到十分钟。"]]],
+ [10,"住房和生活","Nhà cửa và sinh hoạt",[["Máy lạnh bị hư rồi.","空调坏了。"],["Khi nào sửa được?","什么时候能修好？"],["Tiền điện tháng này bao nhiêu?","这个月电费多少？"],["Anh muốn đóng tiền nhà.","我要交房租。"],["Cho anh gửi đồ ở đây.","我把东西寄放在这里。"],["Có giao hàng tận nơi không?","能送货上门吗？"]]],
+ [11,"听不懂和求助","Khi không hiểu và nhờ giúp",[["Nói chậm một chút được không?","能说慢一点吗？"],["Nói lại một lần nữa đi.","请再说一遍。"],["Anh không hiểu.","我没听懂。"],["Cái này tiếng Việt gọi là gì?","这个越南语叫什么？"],["Giúp anh một chút được không?","能帮我一下吗？"],["Nhà vệ sinh ở đâu?","洗手间在哪里？"]]],
+ [12,"综合复习和第二次阶段测试","Ôn tập tổng hợp và kiểm tra giai đoạn 2",[]]
+];
+const P2_HOW=["每周一个场景。前五天每天学一两句：对方读，你录音，跟读到顺口；周末前在真实场合用一次。每学一句做一张 Anki 卡片，正面中文，背面越南语加录音。",
+ "Mỗi tuần một tình huống. Năm ngày đầu mỗi ngày học một hai câu: người dạy đọc, người học ghi âm rồi đọc theo cho trôi chảy; trước cuối tuần dùng một lần ngoài đời thật. Mỗi câu làm một thẻ Anki, mặt trước tiếng Trung, mặt sau tiếng Việt kèm ghi âm."];
+const P2_PRON=["例句里自称 anh，是男性对比自己年轻的人说话时用的。对方比你年长，就把 anh 换成 em。",
+ "Trong câu mẫu, người nói xưng “anh” vì là nam và đang nói với người nhỏ tuổi hơn. Nếu người nghe lớn tuổi hơn thì đổi “anh” thành “em”."];
+
+const P3=[
+ [13,"家人和称呼","Gia đình và cách xưng hô","Nhà anh có bốn người.","我家有四口人。"],
+ [14,"讲述一天：đã、đang、sẽ","Kể về một ngày: đã, đang, sẽ","Hôm nay anh đã đi làm, tối nay anh sẽ học tiếng Việt.","今天我去上班了，今晚我要学越南语。"],
+ [15,"爱好和周末","Sở thích và cuối tuần","Cuối tuần anh thích đi uống cà phê.","周末我喜欢去喝咖啡。"],
+ [16,"想要、需要、喜欢","Muốn, cần, thích","Anh muốn mua một cái áo mới.","我想买一件新衣服。"],
+ [17,"提问：gì、ai、ở đâu、khi nào、tại sao","Đặt câu hỏi: gì, ai, ở đâu, khi nào, tại sao","Tại sao hôm nay quán đóng cửa?","为什么今天店关门了？"],
+ [18,"比较：hơn、nhất、bằng","So sánh: hơn, nhất, bằng","Quán này ngon hơn quán kia.","这家店比那家好吃。"],
+ [19,"打电话和 Zalo 聊天","Gọi điện và nhắn Zalo","Alô, anh nghe nè.","喂，我在听。"],
+ [20,"家庭聚会和节日","Họp mặt gia đình và lễ Tết","Chúc mừng năm mới!","新年快乐！"],
+ [21,"讲一件事：vì…nên、nhưng、rồi","Kể chuyện: vì… nên, nhưng, rồi","Vì trời mưa nên anh tới trễ.","因为下雨，所以我来晚了。"],
+ [22,"看短视频和新闻标题，每天抄下三句","Xem video ngắn và đọc tiêu đề báo, mỗi ngày chép lại ba câu","",""],
+ [23,"办事：银行、手机卡、快递","Làm thủ tục: ngân hàng, SIM, giao hàng","Anh muốn đăng ký SIM mới.","我想办一张新手机卡。"],
+ [24,"复习和第三次阶段测试","Ôn tập và kiểm tra giai đoạn 3","",""]
+];
+const P3_HOW=["每晚的一对一改成对话：每天一个话题，先讲 2 分钟并录音，对方听完再纠正。每周安排一顿只说越南语的晚饭。教材继续按课往下学，占“新内容”那 30 分钟。",
+ "Buổi một kèm một chuyển sang hội thoại: mỗi ngày một chủ đề, người học nói 2 phút và ghi âm, người dạy nghe xong mới sửa. Mỗi tuần có một bữa tối chỉ nói tiếng Việt. Giáo trình vẫn học tiếp từng bài trong 30 phút “bài mới”."];
+
+const P4=[
+ [25,28,"工作基础：公司、职责、会议","Cơ bản về công việc: công ty, nhiệm vụ, cuộc họp",[["Công ty anh làm về …","我们公司做……"],["Anh phụ trách …","我负责……"],["Mình họp lúc mấy giờ?","我们几点开会？"],["Gửi anh qua Zalo nhé.","用 Zalo 发给我吧。"]]],
+ [29,32,"报价和谈价","Báo giá và thương lượng",[["Gửi giúp anh báo giá.","请把报价发给我。"],["Giá sỉ là bao nhiêu?","批发价是多少？"],["Số lượng tối thiểu là bao nhiêu?","最低起订量是多少？"],["Giá này cao quá, giảm được không?","这个价太高，能降吗？"]]],
+ [33,36,"订单、交货、物流","Đơn hàng, giao hàng, vận chuyển",[["Khi nào giao hàng được?","什么时候能交货？"],["Giao trễ ba ngày rồi.","已经晚了三天。"],["Phí vận chuyển ai chịu?","运费谁承担？"],["Hàng bị lỗi, đổi được không?","货有问题，可以换吗？"]]],
+ [37,40,"付款、发票、合同","Thanh toán, hóa đơn, hợp đồng",[["Thanh toán bằng chuyển khoản.","转账付款。"],["Đặt cọc bao nhiêu phần trăm?","定金付百分之多少？"],["Xuất hóa đơn VAT giúp anh.","请开增值税发票。"],["Mình ký hợp đồng nhé.","我们签合同吧。"]]],
+ [41,44,"开会和书面沟通","Họp và trao đổi bằng văn bản",[["Anh xác nhận lại nhé.","我再确认一下。"],["Ý anh là …","我的意思是……"],["Mình chốt như vậy nhé.","就这么定了。"],["Có gì anh báo lại sau.","有情况我再告诉你。"]]],
+ [45,48,"模拟谈判和年终测试","Đàm phán thử và kiểm tra cuối năm",[]]
+];
+const P4_HOW=["每四周一个工作主题。先把自己业务里的高频词列出来请对方翻译，再做角色扮演：对方演客户或供应商。书面部分靠互发 Zalo 消息来练。",
+ "Bốn tuần một chủ đề công việc. Trước hết liệt kê các từ hay dùng trong công việc của mình và nhờ người dạy dịch, sau đó đóng vai: người dạy làm khách hàng hoặc nhà cung cấp. Phần viết thì luyện bằng cách nhắn Zalo cho nhau."];
+
+const TONE_REF=[
+ ["a","ngang","平声","高而平，像普通话一声，稍低","Cao và bằng"],
+ ["á","sắc","锐声","往上扬，像二声","Đi lên cao"],
+ ["à","huyền","玄声","低而缓地下降，像叹气","Thấp, đi xuống nhẹ"],
+ ["ả","hỏi","问声","先降后升，像三声","Xuống rồi lên"],
+ ["ã","ngã","跌声","南部口音读得和问声一样","Giọng Nam đọc như thanh hỏi"],
+ ["ạ","nặng","重声","又低又短，往下一顿就收住","Thấp, ngắn, nặng"]
+];
+const VOWELS=[
+ ["a","ba","嘴张大，像“啊”","Miệng mở rộng"],
+ ["ă","ăn","短促的 a，后面一定有韵尾","a ngắn, luôn có âm cuối"],
+ ["â","ân","短促的 ơ，后面一定有韵尾","ơ ngắn, luôn có âm cuối"],
+ ["e","xe","嘴张得开，接近英语 bed 里的 e","Miệng mở"],
+ ["ê","cà phê","嘴更扁，接近拼音 ei 的前半段","Miệng hẹp hơn e"],
+ ["i, y","đi","像“衣”","Môi dẹt"],
+ ["o","có","嘴张大的 o，接近英语 law","Môi tròn, miệng mở"],
+ ["ô","cô","嘴更圆更小，接近“喔”","Môi tròn, hẹp hơn o"],
+ ["ơ","mơ","像“饿”的韵母，不圆唇","Không tròn môi"],
+ ["u","thu","像“乌”","Môi tròn"],
+ ["ư","thư","舌位像“乌”，嘴唇像“衣”一样展开","Như u nhưng không tròn môi"]
+];
+const CONS=[
+ ["t / th","tôi · thôi","t 不送气，像拼音 d；th 送气，像拼音 t","t không bật hơi, th bật hơi"],
+ ["đ / d, gi","đi · dì · gì","đ 是浊音，像英语 d；d 和 gi 在南部读成拼音 y","đ là âm hữu thanh; giọng Nam đọc d, gi như “y”"],
+ ["c, k, qu / kh","cá · khó","c、k 不送气，像拼音 g；kh 像拼音 h，摩擦更重","c, k không bật hơi; kh là âm xát"],
+ ["g, gh","gà · ghế","比拼音 g 松，带摩擦的浊音","Âm hữu thanh, hơi xát"],
+ ["nh","nhà","舌面贴上腭的 n，像“尼”的声母","Mặt lưỡi áp lên vòm miệng"],
+ ["ng, ngh","ngủ · nghe","把“昂”的鼻音尾放到音节开头","Âm mũi “ng” đứng ở đầu âm tiết"],
+ ["ch / tr","cha · tra","ch 接近拼音 j；tr 在南部卷舌，接近拼音 zh","Giọng Nam: tr uốn lưỡi"],
+ ["x / s","xa · sa","x 就是 s；s 在南部卷舌，接近拼音 sh","Giọng Nam: s uốn lưỡi"],
+ ["r","ra","南部读卷舌的 r","Giọng Nam: r uốn lưỡi"],
+ ["v","và","南部口语里常读得接近 y","Giọng Nam hay đọc gần như “y”"],
+ ["ph","phở","就是 f","Như “f”"],
+ ["-p -t -c -ch","đẹp · tốt · các · sách","做出口型就收住，不出声；只配锐声和重声","Khép lại, không bật hơi; chỉ đi với thanh sắc và nặng"]
+];
+const PRON=[
+ ["tôi","中性的“我”，正式场合用","“Tôi” trung tính, dùng khi trang trọng"],
+ ["anh","称呼比自己年长的男性；男性对年轻人自称","Gọi nam lớn tuổi hơn; nam tự xưng với người nhỏ tuổi hơn"],
+ ["chị","称呼比自己年长的女性；女性对年轻人自称","Gọi nữ lớn tuổi hơn; nữ tự xưng với người nhỏ tuổi hơn"],
+ ["em","称呼比自己年轻的人；对年长的人自称","Gọi người nhỏ tuổi hơn; tự xưng với người lớn tuổi hơn"],
+ ["cô, chú","称呼父母辈的女性、男性","Gọi người ngang tuổi cha mẹ"],
+ ["bạn","朋友之间，或不确定对方年龄时","Giữa bạn bè, hoặc khi chưa rõ tuổi"]
+];
+const REF_NOTE=["这些提示只是帮你找到大概的位置，准不准要靠对方听。教材多按北方音标注，和南部口音不一样的地方，以你每天听到的读法为准。",
+ "Các gợi ý này chỉ giúp tìm đúng hướng, chuẩn hay chưa thì phải nhờ người dạy nghe. Giáo trình thường ghi theo giọng Bắc; chỗ nào khác giọng Nam thì theo cách đọc nghe được hằng ngày."];
+
+const TESTS=[
+ ["第 4 周末","Cuối tuần 4",[
+  ["读一段 50 字的陌生文字，错不超过 5 处","Đọc một đoạn 50 chữ lạ, sai không quá 5 chỗ"],
+  ["听辨 20 个声调，对 18 个","Nghe 20 thanh điệu, đúng 18"],
+  ["独立点一次咖啡并结账","Tự gọi cà phê và tính tiền một lần"]]],
+ ["第 12 周末","Cuối tuần 12",[
+  ["七个场景各完成一次真实对话","Mỗi tình huống trong bảy tình huống đều đã nói thật một lần"],
+  ["不看稿自我介绍 1 分钟","Tự giới thiệu 1 phút không nhìn giấy"],
+  ["听懂店员报的价钱","Nghe hiểu giá tiền người bán nói"]]],
+ ["第 24 周末","Cuối tuần 24",[
+  ["连续对话 10 分钟不切回中文","Trò chuyện liên tục 10 phút, không chuyển sang tiếng Trung"],
+  ["用越南语在 Zalo 上聊一整天","Nhắn Zalo bằng tiếng Việt suốt một ngày"],
+  ["讲一件昨天的事，讲满 2 分钟","Kể một chuyện hôm qua, nói đủ 2 phút"]]],
+ ["第 48 周末","Cuối tuần 48",[
+  ["模拟谈判 20 分钟：报价、交期、付款","Đàm phán thử 20 phút: báo giá, thời gian giao hàng, thanh toán"],
+  ["读懂一份简单的报价单","Đọc hiểu một bảng báo giá đơn giản"],
+  ["开会时能跟上大意","Theo kịp ý chính trong cuộc họp"]]]
+];
+const FIX=[
+ ["发音连续两周没有进步","Hai tuần liền phát âm không tiến bộ","找专业老师上三五节课，把规则讲清楚，再回来一对一练。会说和会教是两回事。","Học ba đến năm buổi với giáo viên để hiểu rõ quy tắc, rồi quay lại luyện một kèm một. Nói được và dạy được là hai chuyện khác nhau."],
+ ["下班太累","Đi làm về quá mệt","做 30 分钟版本。每天半小时，比周末一次学五小时有效。","Học bản 30 phút. Mỗi ngày nửa tiếng hiệu quả hơn cuối tuần học một lần năm tiếng."],
+ ["中断了几天","Nghỉ mất vài ngày","把开始日期往后改几天，从断的那一天接着学，不用补。","Dời ngày bắt đầu lùi lại vài ngày và học tiếp từ ngày đã nghỉ, không cần học bù."],
+ ["听不懂外面的人说话","Không nghe kịp người ngoài nói","把没听懂的那句记下来，回家请对方慢速说一遍，加进卡片。","Ghi lại câu chưa hiểu, về nhà nhờ người dạy nói chậm lại, rồi thêm vào thẻ."],
+ ["一对一总是聊回中文","Buổi một kèm một hay quay về tiếng Trung","定一个 30 分钟的计时器，响之前只说越南语，不会说的用手比划。","Hẹn giờ 30 phút, trước khi chuông reo chỉ nói tiếng Việt, từ nào chưa biết thì ra dấu bằng tay."]
+];
+
+/* ---------- 状态 ---------- */
+const KEY="viet-plan-v1";
+let S={lang:0,start:"2027-01-01",done:{}};
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j&&typeof j==="object")S=Object.assign(S,j)}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const t=a=>a[S.lang];
+const f=(a,o)=>t(a).replace(/\{(\w+)\}/g,(_,k)=>o[k]);
+const startDate=()=>{const d=new Date(S.start+"T00:00:00");return isNaN(d)?new Date("2027-01-01T00:00:00"):d};
+const dayDate=n=>{const d=startDate();d.setDate(d.getDate()+n-1);return d};
+const fmt=d=>S.lang?`${d.getDate()}/${d.getMonth()+1}`:`${d.getMonth()+1}月${d.getDate()}日`;
+const todayN=()=>{const a=startDate(),b=new Date();b.setHours(0,0,0,0);return Math.round((b-a)/864e5)+1};
+const range=(a,b)=>`${fmt(dayDate((a-1)*7+1))} – ${fmt(dayDate(b*7))}`;
+const esc=s=>String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const say=(s,cls)=>`<button class="say${cls?" "+cls:""}" lang="vi" data-say="${esc(s)}">${esc(s)}</button>`;
+const drill=s=>s?`<div class="drill">${s.split(" · ").map(x=>say(x)).join('<span class="sep">/</span>')}</div>`:"";
+const box=(id,label)=>`<label class="mg"><input type="checkbox" data-id="${id}"${S.done[id]?" checked":""} aria-label="${esc(label)}"><span>${label}</span></label>`;
+const phrases=a=>a.length?`<ul class="ph">${a.map(p=>`<li>${say(p[0])}<span class="zh" lang="zh-CN">${p[1]}</span></li>`).join("")}</ul>`:"";
+const IDS=[];
+
+function render(){
+  IDS.length=0;
+  const n=todayN(), curW=Math.ceil(n/7);
+  document.documentElement.lang=S.lang?"vi":"zh-CN";
+  document.title=t(UI.title);
+  document.getElementById("barname").textContent=t(UI.title);
+  document.querySelectorAll(".lang button").forEach(b=>b.setAttribute("aria-pressed",String(+b.dataset.l===S.lang)));
+  document.getElementById("toc").innerHTML=NAV.map(x=>`<a href="#${x[0]}">${x[1+S.lang]}</a>`).join("");
+  document.getElementById("foot").textContent=t(UI.foot);
+
+  let h="";
+  /* 开头 */
+  h+=`<section class="sheet"><h1>${t(UI.title)}</h1><p class="lead">${t(UI.lead)}</p>
+  <div class="tones">${TONES.map(x=>`<button class="tone" data-say="${x[0]}" aria-label="${x[0]}, ${x[2]}">
+    <b lang="vi">${x[0]}</b>
+    <svg viewBox="0 0 100 64" aria-hidden="true"><line x1="0" y1="8" x2="100" y2="8"/><line x1="0" y1="32" x2="100" y2="32"/><line x1="0" y1="56" x2="100" y2="56"/><path d="${x[5]}"${x[6]?` stroke-dasharray="${x[6]}"`:""}/></svg>
+    <span class="n">${S.lang?x[2]:x[1]}</span><span class="m">${S.lang?x[4]:x[3]}</span></button>`).join("")}</div>
+  <p class="note">${t(UI.toneCap)} ${t(UI.tts)}</p>
+  <div class="ctl"><label>${t(UI.start)}<input type="date" id="start" value="${S.start}"></label>
+    <span class="today">${n<1?f(UI.before,{n:1-n}):n>336?t(UI.after):f(UI.todayIs,{n})}</span>
+    <button class="btn" id="reset">${t(UI.reset)}</button></div>
+  <p class="note">${t(UI.saved)}</p></section>`;
+
+  /* 路线 */
+  h+=`<section class="sheet" id="road"><h2>${S.lang?"Một năm chia bốn giai đoạn":"一年分四段"}</h2>
+  <ol class="road">${ROAD.map(r=>`<li><a href="#${r[0]}"><span class="w">${f(UI.weeks,{a:r[1],b:r[2]})}</span><span class="t">${r[3+S.lang]}</span><span class="g">${r[5+S.lang]}</span></a></li>`).join("")}</ol>
+  <p class="note" style="margin-top:18px">${S.lang?"Mỗi tuần học sáu ngày, mỗi ngày khoảng 90 phút, cả năm khoảng 430 giờ. Thời gian chỉ là ước tính, nhanh hay chậm tùy mỗi người.":"每周学六天，每天约 90 分钟，一年大约 430 小时。时间只是估计，快慢因人而异。"}</p></section>`;
+
+  /* 约定 */
+  h+=`<section class="sheet" id="rules"><h2>${S.lang?"Quy ước của hai người":"两个人的约定"}</h2>
+  <p>${S.lang?"Người thân dạy nhau rất dễ bỏ giữa chừng. Sáu điều này nên thống nhất trước khi bắt đầu.":"家里人互相教很容易半途而废。这六条在开始前先说好。"}</p>
+  <ul class="plain">${RULES.map(r=>`<li>${t(r)}</li>`).join("")}</ul></section>`;
+
+  /* 每晚 */
+  h+=`<section class="sheet" id="night"><h2>${S.lang?"90 phút mỗi tối dùng thế nào":"每晚 90 分钟怎么用"}</h2>
+  <div class="night">${NIGHT.map(x=>`<div><span class="min">${x[0]}<small>${t(UI.min)}</small></span><span class="h">${x[1+S.lang]}</span><p>${x[3+S.lang]}</p><span class="who${x[5]?" two":""}">${t(x[5]?UI.two:UI.self)}</span></div>`).join("")}</div>
+  <ul class="plain">${NIGHT_NOTES.map(r=>`<li>${t(r)}</li>`).join("")}</ul></section>`;
+
+  /* 第 1–4 周 */
+  h+=`<section class="sheet" id="p1"><h2>${f(UI.weeks,{a:1,b:4})}${S.lang?": phát âm":"：发音"}</h2>
+  <p>${S.lang?"Tiếng Việt viết sao đọc vậy. Bốn tuần này chỉ lo đọc cho đúng, chưa cần học từ vựng. Mỗi ngày làm đủ năm bước:":"越南语怎么写就怎么读。这四周只管读准，先不背单词。每天按这五步做："}</p>
+  <ol class="steps">${STEPS.map(r=>`<li>${t(r)}</li>`).join("")}</ol>`;
+  let dn=0;
+  P1.forEach(wk=>{
+    h+=`<h3><span class="wk">${f(UI.week,{n:wk.w})}</span>${S.lang?wk.vi:wk.zh}</h3><ul class="rows">`;
+    wk.d.forEach(d=>{dn++;const id="d"+dn;IDS.push(id);
+      h+=`<li class="row${dn===n?" now":""}${d[3]===2?" off":""}${S.done[id]?" done":""}">${box(id,dn)}<span class="tt">${d[S.lang]}</span><span class="dt">${fmt(dayDate(dn))}</span>${drill(d[2])}</li>`});
+    h+=`</ul>`;
+  });
+  h+=`</section>`;
+
+  /* 第 5–12 周 */
+  h+=`<section class="sheet" id="p2"><h2>${f(UI.weeks,{a:5,b:12})}${S.lang?": tình huống thiết yếu":"：生存场景"}</h2><p>${t(P2_HOW)}</p><p class="note">${t(P2_PRON)}</p><ul class="rows">`;
+  P2.forEach(w=>{const id="w"+w[0];IDS.push(id);
+    h+=`<li class="row${w[0]===curW?" now":""}${S.done[id]?" done":""}">${box(id,w[0])}<span class="tt">${w[1+S.lang]}</span><span class="dt">${range(w[0],w[0])}</span>${phrases(w[3])}</li>`});
+  h+=`</ul></section>`;
+
+  /* 第 13–24 周 */
+  h+=`<section class="sheet" id="p3"><h2>${f(UI.weeks,{a:13,b:24})}${S.lang?": giao tiếp hằng ngày":"：日常对话"}</h2><p>${t(P3_HOW)}</p><ul class="rows">`;
+  P3.forEach(w=>{const id="w"+w[0];IDS.push(id);
+    h+=`<li class="row${w[0]===curW?" now":""}${S.done[id]?" done":""}">${box(id,w[0])}<span class="tt">${w[1+S.lang]}</span><span class="dt">${range(w[0],w[0])}</span>${w[3]?phrases([[w[3],w[4]]]):""}</li>`});
+  h+=`</ul></section>`;
+
+  /* 第 25–48 周 */
+  h+=`<section class="sheet" id="p4"><h2>${f(UI.weeks,{a:25,b:48})}${S.lang?": tiếng Việt trong công việc":"：工作越南语"}</h2><p>${t(P4_HOW)}</p><ul class="rows">`;
+  P4.forEach(b=>{const id="b"+b[0];IDS.push(id);
+    h+=`<li class="row${curW>=b[0]&&curW<=b[1]?" now":""}${S.done[id]?" done":""}">${box(id,b[0]+"–"+b[1])}<span class="tt">${b[2+S.lang]}</span><span class="dt">${range(b[0],b[1])}</span>${phrases(b[4])}</li>`});
+  h+=`</ul></section>`;
+
+  /* 速查 */
+  const th=(...c)=>`<thead><tr>${c.map(x=>`<th>${x}</th>`).join("")}</tr></thead>`;
+  h+=`<section class="sheet" id="ref"><h2>${S.lang?"Bảng tra phát âm":"发音速查"}</h2><p class="note">${t(REF_NOTE)}</p>
+  <h3>${S.lang?"Sáu thanh điệu":"六个声调"}</h3><div class="scroll"><table>${th(t(UI.letter),S.lang?"Tên":"名称",t(UI.hint))}<tbody>
+  ${TONE_REF.map(x=>`<tr><td class="k">${say(x[0])}</td><td>${S.lang?"thanh "+x[1]:x[2]+" "+x[1]}</td><td>${x[3+S.lang]}</td></tr>`).join("")}</tbody></table></div>
+  <h3>${S.lang?"Nguyên âm":"元音"}</h3><div class="scroll"><table>${th(t(UI.letter),t(UI.ex),t(UI.hint))}<tbody>
+  ${VOWELS.map(x=>`<tr><td class="k" lang="vi">${x[0]}</td><td class="ex">${say(x[1])}</td><td>${x[2+S.lang]}</td></tr>`).join("")}</tbody></table></div>
+  <h3>${S.lang?"Phụ âm dễ sai":"容易读错的辅音"}</h3><div class="scroll"><table>${th(t(UI.letter),t(UI.ex),t(UI.hint))}<tbody>
+  ${CONS.map(x=>`<tr><td class="k" lang="vi">${x[0]}</td><td class="ex">${x[1].split(" · ").map(y=>say(y)).join('<span class="sep">/</span>')}</td><td>${x[2+S.lang]}</td></tr>`).join("")}</tbody></table></div>
+  <h3>${S.lang?"Cách xưng hô":"称呼"}</h3><p>${S.lang?"Tiếng Việt chọn từ xưng hô theo tuổi và quan hệ. Mình lớn tuổi hơn thì xưng “anh”, gọi người kia là “em”; người kia lớn tuổi hơn thì xưng “em”, gọi “anh” hoặc “chị”.":"越南语按年龄和关系选称呼。你比对方大，就自称 anh、称对方 em；对方比你大，就自称 em、称对方 anh 或 chị。"}</p>
+  <div class="scroll"><table>${th(t(UI.word),t(UI.use))}<tbody>${PRON.map(x=>`<tr><td class="k">${x[0].split(", ").map(y=>say(y)).join(", ")}</td><td>${x[1+S.lang]}</td></tr>`).join("")}</tbody></table></div></section>`;
+
+  /* 测试 */
+  h+=`<section class="sheet" id="test"><h2>${S.lang?"Kiểm tra cuối mỗi giai đoạn":"阶段测试"}</h2><p>${S.lang?"Đạt cả ba mục thì sang giai đoạn sau. Chưa đạt thì học thêm một tuần rồi kiểm tra lại, đừng vội đi tiếp.":"三项都过了再进下一段。没过就多学一周再测，不要硬往前走。"}</p><div class="tests">`;
+  TESTS.forEach((g,i)=>{h+=`<div><h3>${g[S.lang]}</h3>${g[2].map((x,j)=>{const id=`t${i}_${j}`;return `<label class="chk"><input type="checkbox" data-id="${id}"${S.done[id]?" checked":""}><span>${t(x)}</span></label>`}).join("")}</div>`});
+  h+=`</div></section>`;
+
+  /* 卡住 */
+  h+=`<section class="sheet" id="fix"><h2>${S.lang?"Khi bị kẹt":"卡住的时候"}</h2><dl class="fix">${FIX.map(x=>`<dt>${x[S.lang]}</dt><dd>${x[2+S.lang]}</dd>`).join("")}</dl></section>`;
+
+  document.getElementById("app").innerHTML=h;
+  progress();
+}
+function progress(){
+  const k=IDS.filter(i=>S.done[i]).length;
+  document.getElementById("fill").style.width=(IDS.length?k/IDS.length*100:0)+"%";
+  document.getElementById("progtxt").textContent=`${t(UI.done)} ${k} / ${IDS.length}`;
+}
+
+/* ---------- 朗读 ---------- */
+let voice=null;
+function pickVoice(){try{voice=(speechSynthesis.getVoices()||[]).find(v=>/^vi/i.test(v.lang))||null}catch(e){}}
+if("speechSynthesis" in window){pickVoice();try{speechSynthesis.addEventListener("voiceschanged",pickVoice)}catch(e){}}
+function speak(text,el){
+  if(!("speechSynthesis" in window))return;
+  try{
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(text.replace(/…/g,""));
+    u.lang="vi-VN"; if(voice)u.voice=voice; u.rate=.8;
+    document.querySelectorAll(".on").forEach(x=>x.classList.remove("on"));
+    el.classList.add("on"); u.onend=u.onerror=()=>el.classList.remove("on");
+    speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- 事件 ---------- */
+document.querySelector(".lang").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return;
+  const y=window.scrollY; S.lang=+b.dataset.l; save(); render(); window.scrollTo(0,y);
+});
+let armed=0;
+document.getElementById("app").addEventListener("click",e=>{
+  const s=e.target.closest("[data-say]"); if(s){speak(s.dataset.say,s);return}
+  const r=e.target.closest("#reset");
+  if(r){ if(armed){S.done={};save();armed=0;render()} else {armed=1;r.textContent=t(UI.reset2);setTimeout(()=>{armed=0;const x=document.getElementById("reset");if(x)x.textContent=t(UI.reset)},3000)} }
+});
+document.getElementById("app").addEventListener("change",e=>{
+  const c=e.target;
+  if(c.matches("input[type=checkbox][data-id]")){
+    if(c.checked)S.done[c.dataset.id]=1; else delete S.done[c.dataset.id];
+    save(); const row=c.closest(".row"); if(row)row.classList.toggle("done",c.checked); progress();
+  }else if(c.id==="start"&&c.value){S.start=c.value;save();render()}
+});
+render();
+</script>
+</body>
+</html>
