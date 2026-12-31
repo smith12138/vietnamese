@@ -146,6 +146,33 @@ dl.fix dt{font-weight:600}
 dl.fix dd{color:var(--soft)}
 @media (max-width:620px){dl.fix{grid-template-columns:1fr}dl.fix dd{border-top:0;padding-top:0;margin-top:-8px}}
 footer{color:var(--soft);font-size:13px;text-align:center;padding:0 20px 40px;margin-top:-50px}
+
+/* 词汇、对话、要点 */
+details{margin-top:8px}
+summary{cursor:pointer;list-style:none;display:inline-flex;align-items:center;gap:7px;font-size:13.5px;font-weight:500;color:var(--soft);background:var(--tile);padding:3px 13px;border-radius:99px;user-select:none}
+summary::-webkit-details-marker{display:none}
+summary::before{content:"+";font-weight:600;color:var(--acc)}
+details[open]>summary::before{content:"–"}
+summary:hover{color:var(--acc)}
+.row.now summary,.row.now .v,.row.now .pt b{background:var(--card)}
+.vs{display:flex;flex-wrap:wrap;gap:6px 8px;margin:10px 0 4px}
+.v{background:var(--tile);border-radius:10px;padding:3px 11px;font-size:14.5px;white-space:nowrap}
+.v .say{margin:0;padding:0}
+.v i{font-style:normal;color:var(--soft);font-size:13.5px;margin-left:7px}
+.v.f i{margin:0 7px 0 0;font-variant-numeric:tabular-nums}
+.dl{margin:12px 0 4px;display:grid;gap:9px}
+.dl p{margin:0;display:flex;gap:11px;max-width:none}
+.dl p>b{flex:none;width:22px;height:22px;border-radius:50%;background:var(--acc-tint);color:var(--acc);font-size:12px;font-weight:600;display:grid;place-content:center;margin-top:3px}
+.dl p:nth-child(even)>b{background:var(--line);color:var(--soft)}
+.dl .zh{display:block;color:var(--soft);font-size:14px}
+.dl .note{display:block}
+.pt{margin:9px 0 0;font-size:15px;max-width:70ch}
+.pt b{font-weight:600;font-size:12.5px;color:var(--acc);background:var(--acc-tint);padding:2px 10px;border-radius:99px;margin-right:9px;white-space:nowrap}
+ol.gram li{padding:9px 0}
+ol.gram .ph{margin-top:2px}
+.han{font-style:normal;color:var(--soft);font-weight:400;font-size:15px;margin-left:4px}
+td.north{color:var(--soft)}
+td .vs{margin:0}
 </style>
 </head>
 <body>
@@ -179,7 +206,7 @@ const UI={
   ex:["例","Ví dụ"], letter:["字母","Chữ"], hint:["怎么读","Cách đọc"], word:["称呼","Từ xưng hô"], use:["什么时候用","Khi nào dùng"],
   foot:["页面内容是学习安排，不是教材。读音以教你的人为准。","Trang này là kế hoạch học, không phải giáo trình. Cách đọc thì theo người dạy."]
 };
-const NAV=[["road","路线","Lộ trình"],["rules","两人约定","Quy ước"],["night","每晚流程","Mỗi tối"],["p1","发音","Phát âm"],["p2","生存场景","Tình huống"],["p3","日常对话","Giao tiếp"],["p4","工作","Công việc"],["ref","发音速查","Bảng tra"],["test","阶段测试","Kiểm tra"],["fix","卡住时","Khi bị kẹt"]];
+const NAV=[["road","路线","Lộ trình"],["rules","两人约定","Quy ước"],["night","每晚流程","Mỗi tối"],["p1","发音","Phát âm"],["p2","生存场景","Tình huống"],["p3","日常对话","Giao tiếp"],["p4","工作","Công việc"],["ref","发音速查","Bảng tra"],["gram","语法","Ngữ pháp"],["num","数字时间","Số và giờ"],["hv","汉越词","Từ Hán Việt"],["ns","南北用词","Nam – Bắc"],["tools","卡片复盘","Thẻ Anki"],["test","阶段测试","Kiểm tra"],["fix","卡住时","Khi bị kẹt"]];
 
 const TONES=[
  ["ma","平声","thanh ngang","鬼","con ma","M6 18 L94 18",""],
@@ -262,49 +289,216 @@ const P1=[
   ["第一次阶段测试","Kiểm tra giai đoạn 1","",1]]}
 ];
 
-/* 第 5–12 周：例句 [Tiếng Việt, 中文] */
+/* 第 1–4 周：每周的常见错误 */
+const P1_TIP={
+ 1:["别把平声读得像普通话一声那么高。玄声不是四声：降得慢，降得低。重声要短，往下一顿就停，不要拖长。",
+    "Đừng đọc thanh ngang cao như thanh 1 của tiếng Trung. Thanh huyền không phải thanh 4: xuống chậm và thấp. Thanh nặng phải ngắn, hạ xuống là dừng, đừng kéo dài."],
+ 2:["最常见的错是把 t 读成送气音、把 đ 读成 t。拿一张纸放在嘴前：读 ta 纸不动，读 tha 纸会动。",
+    "Lỗi hay gặp nhất là đọc t thành âm bật hơi và đọc đ thành t. Đặt một tờ giấy trước miệng: đọc “ta” giấy không rung, đọc “tha” giấy rung."],
+ 3:["普通话没有 -p -t -c 结尾，容易把韵尾吞掉，或者后面多带一个元音。读完保持口型一秒。-nh 和 -ng 要分清：anh 不是 ang。",
+    "Tiếng phổ thông Trung Quốc không có âm cuối -p -t -c nên dễ nuốt mất âm cuối hoặc thêm một nguyên âm phía sau. Đọc xong giữ khẩu hình một giây. Phân biệt -nh và -ng: “anh” không phải “ang”."],
+ 4:["句子里每个音节都保持自己的声调，不要像说中文那样给整句话加语调。说慢一点，一个音节一个音节说清楚。",
+    "Trong câu, mỗi âm tiết giữ thanh điệu riêng, đừng lên xuống giọng cho cả câu như khi nói tiếng Trung. Nói chậm, rõ từng âm tiết."]
+};
+
+/* 第 5–12 周 */
 const P2=[
- [5,"自我介绍","Giới thiệu bản thân",[["Tôi tên là …","我叫……"],["Tôi là người Trung Quốc.","我是中国人。"],["Tôi sống ở Sài Gòn.","我住在西贡。"],["Tôi đang học tiếng Việt.","我在学越南语。"],["Anh tên gì?","你叫什么？（问男性）"],["Rất vui được gặp anh.","很高兴认识你。"]]],
- [6,"吃饭","Ăn uống",[["Cho anh xem thực đơn.","给我看一下菜单。"],["Cho anh một tô phở bò.","给我一碗牛肉粉。"],["Không cay.","不要辣。"],["Đừng bỏ ngò.","别放香菜。"],["Ngon quá!","太好吃了！"],["Cho anh thêm một ly trà đá.","再给我一杯冰茶。"]]],
- [7,"出行","Đi lại",[["Cho anh đến địa chỉ này.","送我到这个地址。"],["Đi thẳng.","直走。"],["Quẹo trái. Quẹo phải.","左转。右转。"],["Dừng ở đây.","在这里停。"],["Còn bao xa?","还有多远？"],["Bao lâu thì tới?","多久到？"]]],
- [8,"买东西","Mua sắm",[["Cái này bao nhiêu tiền?","这个多少钱？"],["Mắc quá!","太贵了！"],["Bớt chút được không?","便宜一点行吗？"],["Có size lớn hơn không?","有大一号的吗？"],["Anh lấy cái này.","我要这个。"],["Chuyển khoản được không?","可以转账吗？"]]],
- [9,"时间和约定","Thời gian và hẹn gặp",[["Bây giờ là mấy giờ?","现在几点？"],["Hôm qua, hôm nay, ngày mai.","昨天、今天、明天。"],["Thứ Hai, thứ Ba, Chủ nhật.","周一、周二、周日。"],["Mấy giờ mình gặp nhau?","我们几点见？"],["Bảy giờ tối nhé.","晚上七点吧。"],["Anh tới trễ mười phút.","我晚到十分钟。"]]],
- [10,"住房和生活","Nhà cửa và sinh hoạt",[["Máy lạnh bị hư rồi.","空调坏了。"],["Khi nào sửa được?","什么时候能修好？"],["Tiền điện tháng này bao nhiêu?","这个月电费多少？"],["Anh muốn đóng tiền nhà.","我要交房租。"],["Cho anh gửi đồ ở đây.","我把东西寄放在这里。"],["Có giao hàng tận nơi không?","能送货上门吗？"]]],
- [11,"听不懂和求助","Khi không hiểu và nhờ giúp",[["Nói chậm một chút được không?","能说慢一点吗？"],["Nói lại một lần nữa đi.","请再说一遍。"],["Anh không hiểu.","我没听懂。"],["Cái này tiếng Việt gọi là gì?","这个越南语叫什么？"],["Giúp anh một chút được không?","能帮我一下吗？"],["Nhà vệ sinh ở đâu?","洗手间在哪里？"]]],
- [12,"综合复习和第二次阶段测试","Ôn tập tổng hợp và kiểm tra giai đoạn 2",[]]
+ {w:5,t:["自我介绍","Giới thiệu bản thân"],
+  ph:[["Tôi tên là …","我叫……"],["Tôi là người Trung Quốc.","我是中国人。"],["Tôi sống ở Sài Gòn.","我住在西贡。"],["Tôi đang học tiếng Việt.","我在学越南语。"],["Anh tên gì?","你叫什么？（问男性）"],["Rất vui được gặp anh.","很高兴认识你。"],["Năm nay tôi ba mươi tuổi.","我今年三十岁。"],["Tôi làm việc ở công ty công nghệ.","我在科技公司上班。"],["Tôi nói được một chút tiếng Việt.","我会说一点越南语。"],["Tôi đến Việt Nam hai năm rồi.","我来越南两年了。"]],
+  vo:"tên=名字; tuổi=岁; người=人; nước=国家; công ty=公司; làm việc=工作; sống=住; học=学; nói=说; một chút=一点",
+  dl:[["A","Chào anh, anh tên gì?","你好，你叫什么？"],["B","Chào em, anh tên là Lâm.","你好，我叫林。"],["A","Anh là người nước nào?","你是哪国人？"],["B","Anh là người Trung Quốc. Anh đang học tiếng Việt.","我是中国人。我在学越南语。"],["A","Anh nói tiếng Việt giỏi quá!","你越南语说得真好！"],["B","Cảm ơn em, anh mới học thôi.","谢谢，我才刚学。"]],
+  task:["向三个人做自我介绍：保安、同事、咖啡店店员。","Tự giới thiệu với ba người: bảo vệ, đồng nghiệp, nhân viên quán cà phê."]},
+ {w:6,t:["吃饭","Ăn uống"],
+  ph:[["Cho anh xem thực đơn.","给我看一下菜单。"],["Cho anh một tô phở bò.","给我一碗牛肉粉。"],["Không cay.","不要辣。"],["Đừng bỏ ngò.","别放香菜。"],["Ngon quá!","太好吃了！"],["Cho anh thêm một ly trà đá.","再给我一杯冰茶。"],["Ở đây có món gì ngon?","这里有什么好吃的？"],["Ăn ở đây hay mang về?","在这儿吃还是带走？（店员会问）"],["Cho anh ít đá.","少放冰。"],["Tính tiền giúp anh.","麻烦结账。"]],
+  vo:"cơm=米饭; phở=河粉; bún=米线; bánh mì=越南面包; thịt bò=牛肉; thịt heo=猪肉; gà=鸡; cá=鱼; rau=蔬菜; nước=水; đá=冰; đường=糖; cay=辣; mặn=咸; ngọt=甜",
+  dl:[["A","Em ơi, cho anh một tô phở bò và một ly trà đá.","服务员，给我一碗牛肉粉和一杯冰茶。"],["B","Dạ, anh ăn ở đây hay mang về?","好的，您在这儿吃还是带走？"],["A","Ăn ở đây. Đừng bỏ ngò nha.","在这儿吃。别放香菜。"],["B","Dạ, anh chờ chút.","好的，请稍等。"],["A","Em ơi, tính tiền.","服务员，结账。"],["B","Dạ, của anh sáu mươi lăm ngàn.","好的，一共六万五。"]],
+  task:["这一周三次在外面吃饭，全程用越南语点餐。","Trong tuần, ba lần ăn ngoài đều gọi món hoàn toàn bằng tiếng Việt."]},
+ {w:7,t:["出行","Đi lại"],
+  ph:[["Cho anh đến địa chỉ này.","送我到这个地址。"],["Đi thẳng.","直走。"],["Quẹo trái. Quẹo phải.","左转。右转。"],["Dừng ở đây.","在这里停。"],["Còn bao xa?","还有多远？"],["Bao lâu thì tới?","多久到？"],["Anh muốn đi sân bay.","我要去机场。"],["Gần đây có trạm xe buýt không?","附近有公交站吗？"],["Kẹt xe quá!","太堵了！"],["Cho anh xuống ở đây.","让我在这里下车。"]],
+  vo:"xe máy=摩托车; xe hơi=汽车; xe buýt=公交车; sân bay=机场; đường=路; ngã tư=十字路口; bên trái=左边; bên phải=右边; gần=近; xa=远; địa chỉ=地址; đèn đỏ=红灯",
+  dl:[["A","Anh đi đâu ạ?","您去哪里？"],["B","Cho anh đến đường Nguyễn Huệ, Quận 1.","送我到第一郡阮惠街。"],["A","Dạ. Đi đường này hơi kẹt xe, anh ơi.","好的。这条路有点堵。"],["B","Không sao. Khoảng bao lâu thì tới?","没关系。大概多久到？"],["A","Khoảng hai mươi phút.","大概二十分钟。"],["B","Tới rồi, cho anh xuống ở đây. Cảm ơn em.","到了，让我在这里下。谢谢。"]],
+  task:["打一次车，用越南语说目的地，并在途中指一次路。","Đi xe một lần, nói điểm đến và chỉ đường một lần bằng tiếng Việt."]},
+ {w:8,t:["买东西","Mua sắm"],
+  ph:[["Cái này bao nhiêu tiền?","这个多少钱？"],["Mắc quá!","太贵了！"],["Bớt chút được không?","便宜一点行吗？"],["Có size lớn hơn không?","有大一号的吗？"],["Anh lấy cái này.","我要这个。"],["Chuyển khoản được không?","可以转账吗？"],["Anh chỉ xem thôi.","我只是看看。"],["Có màu khác không?","有别的颜色吗？"],["Cho anh thử được không?","可以试一下吗？"],["Cho anh cái bịch.","给我一个袋子。"]],
+  vo:"tiền=钱; giá=价格; mắc=贵; rẻ=便宜; lớn=大; nhỏ=小; màu=颜色; áo=上衣; quần=裤子; giày=鞋; chợ=市场; siêu thị=超市; tiền mặt=现金; tiền thối=找零",
+  dl:[["A","Chị ơi, cái áo này bao nhiêu tiền?","姐，这件衣服多少钱？"],["B","Hai trăm năm chục ngàn em.","二十五万。"],["A","Mắc quá! Bớt chút được không chị?","太贵了！便宜一点行吗？"],["B","Thôi, hai trăm hai nha.","算了，二十二万吧。"],["A","Hai trăm được không?","二十万行吗？"],["B","Được rồi, bán mở hàng cho em.","行吧，给你开个张。"]],
+  task:["去一次菜市场，问三样东西的价钱，并还一次价。","Đi chợ một lần, hỏi giá ba món và trả giá một lần."]},
+ {w:9,t:["时间和约定","Thời gian và hẹn gặp"],
+  ph:[["Bây giờ là mấy giờ?","现在几点？"],["Hôm qua, hôm nay, ngày mai.","昨天、今天、明天。"],["Hôm nay là thứ mấy?","今天星期几？"],["Hôm nay là ngày mấy?","今天几号？"],["Mấy giờ mình gặp nhau?","我们几点见？"],["Bảy giờ tối nhé.","晚上七点吧。"],["Anh tới trễ mười phút.","我晚到十分钟。"],["Anh bận rồi, để hôm khác nhé.","我有事，改天吧。"],["Chờ anh năm phút.","等我五分钟。"],["Hẹn gặp lại.","再见，回头见。"]],
+  vo:"giờ=点、小时; phút=分钟; sáng=早上; trưa=中午; chiều=下午; tối=晚上; tuần=周; tháng=月; năm=年; sớm=早; trễ=迟; bận=忙; rảnh=有空",
+  dl:[["A","Cuối tuần này anh rảnh không?","这周末你有空吗？"],["B","Thứ Bảy anh bận, Chủ nhật thì rảnh.","周六我有事，周日有空。"],["A","Vậy Chủ nhật mình đi cà phê nhé. Mấy giờ được?","那周日我们去喝咖啡吧。几点可以？"],["B","Ba giờ chiều nhé.","下午三点吧。"],["A","Ok, hẹn gặp anh Chủ nhật.","好，周日见。"]],
+  task:["用越南语和一个人约一次时间：朋友、房东或维修师傅。","Hẹn giờ với một người bằng tiếng Việt: bạn, chủ nhà hoặc thợ sửa."]},
+ {w:10,t:["住房和生活","Nhà cửa và sinh hoạt"],
+  ph:[["Máy lạnh bị hư rồi.","空调坏了。"],["Khi nào sửa được?","什么时候能修好？"],["Tiền điện tháng này bao nhiêu?","这个月电费多少？"],["Anh muốn đóng tiền nhà.","我要交房租。"],["Cho anh gửi đồ ở đây.","我把东西寄放在这里。"],["Có giao hàng tận nơi không?","能送货上门吗？"],["Nhà bị cúp điện rồi.","家里停电了。"],["Vòi nước bị rỉ.","水龙头漏水。"],["Wifi yếu quá.","Wi-Fi 太弱了。"],["Anh ở phòng số …","我住……号房。"]],
+  vo:"nhà=房子; phòng=房间; chủ nhà=房东; tiền nhà=房租; điện=电; nước=水; máy lạnh=空调; tủ lạnh=冰箱; máy giặt=洗衣机; chìa khóa=钥匙; hư=坏; sửa=修; rác=垃圾",
+  dl:[["A","Alô chị ơi, máy lạnh phòng em bị hư rồi.","喂，姐，我房间的空调坏了。"],["B","Vậy hả? Hư sao em?","是吗？怎么坏的？"],["A","Nó không lạnh. Khi nào chị kêu thợ tới sửa được?","它不制冷。您什么时候能叫师傅来修？"],["B","Chiều mai nha em.","明天下午吧。"],["A","Dạ, cảm ơn chị.","好的，谢谢姐。"]],
+  note:["这段对话里房东比你年长，所以自称 em、称对方 chị。","Trong hội thoại này chủ nhà lớn tuổi hơn nên người nói xưng “em”, gọi “chị”."],
+  task:["用越南语给房东或物业发一条消息，说明一件事。","Nhắn cho chủ nhà hoặc ban quản lý một tin bằng tiếng Việt để báo một việc."]},
+ {w:11,t:["听不懂和求助","Khi không hiểu và nhờ giúp"],
+  ph:[["Nói chậm một chút được không?","能说慢一点吗？"],["Nói lại một lần nữa đi.","请再说一遍。"],["Anh không hiểu.","我没听懂。"],["Cái này tiếng Việt gọi là gì?","这个越南语叫什么？"],["Giúp anh một chút được không?","能帮我一下吗？"],["Nhà vệ sinh ở đâu?","洗手间在哪里？"],["Anh mới học tiếng Việt.","我刚学越南语。"],["Chữ này đọc sao?","这个字怎么读？"],["Viết ra giúp anh được không?","能帮我写下来吗？"],["… nghĩa là gì?","……是什么意思？"]],
+  vo:"hiểu=懂; biết=知道; hỏi=问; trả lời=回答; đọc=读; viết=写; nghe=听; nói=说; chậm=慢; nhanh=快; lại=再; giúp=帮; nghĩa=意思",
+  dl:[["A","Anh ơi, gửi xe ở đằng kia nha.","哥，车停到那边去。"],["B","Xin lỗi, anh không hiểu. Em nói chậm một chút được không?","不好意思，我没听懂。你能说慢一点吗？"],["A","Gửi… xe… ở… đằng kia.","车……停在……那边。"],["B","“Gửi xe” nghĩa là gì?","“gửi xe”是什么意思？"],["A","Là để xe ở đó đó anh.","就是把车放在那儿。"],["B","À, anh hiểu rồi. Cảm ơn em.","哦，我懂了。谢谢。"]],
+  task:["这一周每次没听懂，都用越南语请对方重复，不切换英语或中文。","Cả tuần, mỗi lần không hiểu đều nhờ người ta nói lại bằng tiếng Việt, không chuyển sang tiếng Anh hay tiếng Trung."]},
+ {w:12,t:["综合复习和第二次阶段测试","Ôn tập tổng hợp và kiểm tra giai đoạn 2"],ph:[],vo:"",dl:[],
+  task:["把七个场景的对话各演一遍；处理 Anki 里总是答错的卡片；做阶段测试。","Diễn lại hội thoại của bảy tình huống; xử lý các thẻ Anki hay sai; làm bài kiểm tra giai đoạn."]}
 ];
-const P2_HOW=["每周一个场景。前五天每天学一两句：对方读，你录音，跟读到顺口；周末前在真实场合用一次。每学一句做一张 Anki 卡片，正面中文，背面越南语加录音。",
- "Mỗi tuần một tình huống. Năm ngày đầu mỗi ngày học một hai câu: người dạy đọc, người học ghi âm rồi đọc theo cho trôi chảy; trước cuối tuần dùng một lần ngoài đời thật. Mỗi câu làm một thẻ Anki, mặt trước tiếng Trung, mặt sau tiếng Việt kèm ghi âm."];
+const P2_HOW=["每周一个场景。前五天每天学两句：对方读，你录音，跟读到顺口。第四、五天演对话，周末前完成当周的任务。每学一句做一张 Anki 卡片。",
+ "Mỗi tuần một tình huống. Năm ngày đầu mỗi ngày học hai câu: người dạy đọc, người học ghi âm rồi đọc theo cho trôi chảy. Ngày thứ tư và thứ năm diễn hội thoại, trước cuối tuần làm xong việc của tuần đó. Mỗi câu làm một thẻ Anki."];
 const P2_PRON=["例句里自称 anh，是男性对比自己年轻的人说话时用的。对方比你年长，就把 anh 换成 em。",
  "Trong câu mẫu, người nói xưng “anh” vì là nam và đang nói với người nhỏ tuổi hơn. Nếu người nghe lớn tuổi hơn thì đổi “anh” thành “em”."];
 
+/* 第 13–24 周 */
 const P3=[
- [13,"家人和称呼","Gia đình và cách xưng hô","Nhà anh có bốn người.","我家有四口人。"],
- [14,"讲述一天：đã、đang、sẽ","Kể về một ngày: đã, đang, sẽ","Hôm nay anh đã đi làm, tối nay anh sẽ học tiếng Việt.","今天我去上班了，今晚我要学越南语。"],
- [15,"爱好和周末","Sở thích và cuối tuần","Cuối tuần anh thích đi uống cà phê.","周末我喜欢去喝咖啡。"],
- [16,"想要、需要、喜欢","Muốn, cần, thích","Anh muốn mua một cái áo mới.","我想买一件新衣服。"],
- [17,"提问：gì、ai、ở đâu、khi nào、tại sao","Đặt câu hỏi: gì, ai, ở đâu, khi nào, tại sao","Tại sao hôm nay quán đóng cửa?","为什么今天店关门了？"],
- [18,"比较：hơn、nhất、bằng","So sánh: hơn, nhất, bằng","Quán này ngon hơn quán kia.","这家店比那家好吃。"],
- [19,"打电话和 Zalo 聊天","Gọi điện và nhắn Zalo","Alô, anh nghe nè.","喂，我在听。"],
- [20,"家庭聚会和节日","Họp mặt gia đình và lễ Tết","Chúc mừng năm mới!","新年快乐！"],
- [21,"讲一件事：vì…nên、nhưng、rồi","Kể chuyện: vì… nên, nhưng, rồi","Vì trời mưa nên anh tới trễ.","因为下雨，所以我来晚了。"],
- [22,"看短视频和新闻标题，每天抄下三句","Xem video ngắn và đọc tiêu đề báo, mỗi ngày chép lại ba câu","",""],
- [23,"办事：银行、手机卡、快递","Làm thủ tục: ngân hàng, SIM, giao hàng","Anh muốn đăng ký SIM mới.","我想办一张新手机卡。"],
- [24,"复习和第三次阶段测试","Ôn tập và kiểm tra giai đoạn 3","",""]
+ {w:13,t:["家人和称呼","Gia đình và cách xưng hô"],
+  pt:["称呼词就是代词：对谁说话，就按对方的辈分和年龄选词。","Từ xưng hô thay cho đại từ: nói với ai thì chọn từ theo vai vế và tuổi của người đó."],
+  ph:[["Nhà anh có bốn người.","我家有四口人。"],["Đây là ba mẹ vợ của anh.","这是我岳父岳母。"],["Anh có một em gái.","我有一个妹妹。"],["Con chào cô chú ạ.","叔叔阿姨好。（晚辈问候）"]],
+  vo:"ba=爸爸; mẹ, má=妈妈; ông=爷爷、外公; bà=奶奶、外婆; anh trai=哥哥; chị gái=姐姐; em trai=弟弟; em gái=妹妹; vợ=妻子; chồng=丈夫; con=孩子; cô=姑姑、阿姨; chú=叔叔; dì=姨妈; cậu=舅舅",
+  topic:["介绍你的家人，每人说两句。","Giới thiệu gia đình, mỗi người nói hai câu."]},
+ {w:14,t:["讲述一天：đã、đang、sẽ","Kể về một ngày: đã, đang, sẽ"],
+  pt:["动词不变形。đã 表示已经，đang 表示正在，sẽ 表示将要，都放在动词前；句子里有时间词时常常省略。","Động từ không biến đổi. “đã” chỉ việc đã xảy ra, “đang” chỉ việc đang diễn ra, “sẽ” chỉ việc sắp tới, đều đặt trước động từ; có từ chỉ thời gian thì thường lược bỏ."],
+  ph:[["Hôm nay anh đã đi làm.","今天我去上班了。"],["Anh đang ăn cơm.","我正在吃饭。"],["Tối nay anh sẽ học tiếng Việt.","今晚我要学越南语。"],["Anh ăn sáng rồi.","我吃过早饭了。"],["Anh chưa ăn.","我还没吃。"]],
+  vo:"thức dậy=起床; đi làm=上班; ăn sáng=吃早饭; ăn trưa=吃午饭; ăn tối=吃晚饭; về nhà=回家; tắm=洗澡; ngủ=睡觉; rồi=了; chưa=还没",
+  topic:["讲讲今天从早到晚做了什么。","Kể hôm nay từ sáng đến tối đã làm gì."]},
+ {w:15,t:["爱好和周末","Sở thích và cuối tuần"],
+  pt:["thích 加动词表示喜欢做某事；hay 或 thường 表示经常。","“thích” + động từ: thích làm việc gì; “hay”, “thường” chỉ việc làm thường xuyên."],
+  ph:[["Cuối tuần anh thích đi uống cà phê.","周末我喜欢去喝咖啡。"],["Anh hay xem phim buổi tối.","我晚上常看电影。"],["Anh không thích dậy sớm.","我不喜欢早起。"],["Em thích làm gì lúc rảnh?","你有空时喜欢做什么？"]],
+  vo:"xem phim=看电影; nghe nhạc=听音乐; chơi game=打游戏; đi bộ=散步; chạy bộ=跑步; bơi=游泳; nấu ăn=做饭; du lịch=旅游; đọc sách=看书; chụp hình=拍照",
+  topic:["说说上个周末做了什么，下个周末想做什么。","Kể cuối tuần trước đã làm gì, cuối tuần sau muốn làm gì."]},
+ {w:16,t:["想要、需要、必须","Muốn, cần, phải"],
+  pt:["muốn 想要，cần 需要，phải 必须，后面直接跟动词。否定时在前面加 không。","“muốn”, “cần”, “phải” đều đi thẳng với động từ. Phủ định thì thêm “không” ở trước."],
+  ph:[["Anh muốn mua một cái áo mới.","我想买一件新衣服。"],["Anh cần đổi tiền.","我需要换钱。"],["Mai anh phải đi làm sớm.","明天我得早点上班。"],["Anh không muốn ăn cay.","我不想吃辣。"]],
+  vo:"muốn=想要; cần=需要; phải=必须; nên=应该; có thể=可以; mua=买; bán=卖; đổi=换; tìm=找; thử=试",
+  topic:["说三件这周想做的事，再说三件必须做的事。","Nói ba việc muốn làm và ba việc phải làm trong tuần này."]},
+ {w:17,t:["提问","Đặt câu hỏi"],
+  pt:["疑问词留在原位，不用提到句首。是非问句用 có … không?；句尾加 chưa 是问“……了吗”。","Từ để hỏi giữ nguyên vị trí, không đưa lên đầu câu. Câu hỏi có–không dùng “có … không?”; thêm “chưa” ở cuối để hỏi việc đã xảy ra hay chưa."],
+  ph:[["Tại sao hôm nay quán đóng cửa?","为什么今天店关门了？"],["Em đang làm gì?","你在做什么？"],["Ai gọi anh vậy?","谁找我？"],["Anh có rảnh không?","你有空吗？"],["Em ăn cơm chưa?","你吃饭了吗？"]],
+  vo:"gì=什么; ai=谁; ở đâu=在哪里; khi nào=什么时候; tại sao=为什么; sao=怎么; mấy=几; bao nhiêu=多少; cái nào=哪个",
+  topic:["准备十个问题采访对方，再回答对方的十个问题。","Chuẩn bị mười câu để phỏng vấn người dạy, rồi trả lời mười câu của người dạy."]},
+ {w:18,t:["比较","So sánh"],
+  pt:["形容词加 hơn 表示“更”，加 nhất 表示“最”，bằng 表示“一样”。","Tính từ + “hơn”: so sánh hơn; + “nhất”: so sánh nhất; “bằng”: ngang nhau."],
+  ph:[["Quán này ngon hơn quán kia.","这家店比那家好吃。"],["Món này ngon nhất.","这道菜最好吃。"],["Sài Gòn nóng hơn Hà Nội.","西贡比河内热。"],["Cái này mắc bằng cái kia.","这个和那个一样贵。"]],
+  vo:"lớn=大; nhỏ=小; nhiều=多; ít=少; nóng=热; lạnh=冷; tốt=好; xấu=差、丑; mới=新; cũ=旧; đẹp=漂亮",
+  topic:["比较越南和中国的三样东西：天气、吃的、交通。","So sánh ba thứ giữa Việt Nam và Trung Quốc: thời tiết, đồ ăn, giao thông."]},
+ {w:19,t:["打电话和 Zalo 聊天","Gọi điện và nhắn Zalo"],
+  pt:["口语句尾常加语气词：nhé、nha 表示商量或叮嘱，ạ 表示礼貌，nè、đó 表示提醒。","Cuối câu nói thường thêm tiểu từ: “nhé”, “nha” để rủ rê, dặn dò; “ạ” để lễ phép; “nè”, “đó” để nhấn mạnh."],
+  ph:[["Alô, anh nghe nè.","喂，我在听。"],["Anh gọi lại sau nhé.","我待会儿再打给你。"],["Em nhắn Zalo cho anh nha.","你给我发 Zalo 吧。"],["Anh gửi hình rồi đó.","我把照片发过去了。"]],
+  vo:"gọi=打电话; nhắn tin=发消息; gửi=发送; nhận=收到; số điện thoại=电话号码; hình=图片; tin nhắn=消息; kết bạn=加好友; máy bận=占线",
+  topic:["两个人分开在两个房间，打电话约一次周末安排。","Hai người ở hai phòng, gọi điện hẹn kế hoạch cuối tuần."]},
+ {w:20,t:["家庭聚会和节日","Họp mặt gia đình và lễ Tết"],
+  pt:["祝福的句式是 Chúc 加对方的称呼，再加祝福内容。碰杯时说 Một, hai, ba, dô!","Lời chúc dùng “Chúc” + từ xưng hô + nội dung chúc. Khi cụng ly thì nói “Một, hai, ba, dô!”"],
+  ph:[["Chúc mừng năm mới!","新年快乐！"],["Chúc ba mẹ nhiều sức khỏe.","祝爸妈身体健康。"],["Con mời cả nhà ăn cơm.","请大家吃饭。（晚辈饭前说）"],["Món này ngon lắm ạ.","这道菜很好吃。"],["Một, hai, ba, dô!","一、二、三，干！"]],
+  vo:"Tết=春节; lì xì=红包; chúc=祝; sức khỏe=健康; may mắn=好运; đám cưới=婚礼; sinh nhật=生日; quà=礼物; cả nhà=全家; quê=老家",
+  topic:["练习见到长辈时的问候，和饭桌上的五句话。","Luyện lời chào khi gặp người lớn và năm câu nói trên bàn ăn."]},
+ {w:21,t:["讲一件事","Kể chuyện"],
+  pt:["vì … nên … 是因为……所以……；nhưng 是但是；rồi、sau đó 是然后；nếu … thì … 是如果……就……","“vì … nên …” chỉ nguyên nhân và kết quả; “nhưng” chỉ ý trái ngược; “rồi”, “sau đó” chỉ việc tiếp theo; “nếu … thì …” chỉ điều kiện."],
+  ph:[["Vì trời mưa nên anh tới trễ.","因为下雨，所以我来晚了。"],["Anh muốn đi nhưng anh bận.","我想去，但是我忙。"],["Anh ăn cơm rồi đi làm.","我吃了饭然后去上班。"],["Nếu mai rảnh thì anh qua.","如果明天有空我就过去。"]],
+  vo:"vì=因为; nên=所以; nhưng=但是; và=和; hoặc=或者; sau đó=之后; trước khi=在……之前; sau khi=在……之后; nếu=如果",
+  topic:["讲一件最近发生的事，至少用到三个连接词。","Kể một chuyện mới xảy ra, dùng ít nhất ba từ nối."]},
+ {w:22,t:["看短视频和新闻标题","Xem video ngắn và đọc tiêu đề báo"],
+  pt:["不求全懂。每条视频只抓三句：听写下来，请对方核对，再跟读。","Không cần hiểu hết. Mỗi video chỉ lấy ba câu: nghe và chép lại, nhờ người dạy kiểm tra, rồi đọc theo."],
+  ph:[["Video này nói về cái gì?","这个视频讲的是什么？"],["Từ này nghĩa là gì?","这个词是什么意思？"]],
+  vo:"tin tức=新闻; tiêu đề=标题; bình luận=评论; chia sẻ=分享; thời tiết=天气; giá=价格; tăng=涨; giảm=降",
+  topic:["每天复述一条看过的视频，说满 1 分钟。","Mỗi ngày kể lại nội dung một video đã xem, nói đủ 1 phút."]},
+ {w:23,t:["办事：银行、手机卡、快递","Làm thủ tục: ngân hàng, SIM, giao hàng"],
+  pt:["开口先说 Anh muốn 加要办的事。听不懂的术语，请对方写下来。","Mở đầu bằng “Anh muốn” + việc cần làm. Thuật ngữ nào không hiểu thì nhờ viết ra."],
+  ph:[["Anh muốn đăng ký SIM mới.","我想办一张新手机卡。"],["Anh muốn mở tài khoản.","我想开个账户。"],["Cần giấy tờ gì?","需要什么证件？"],["Anh muốn gửi cái này đi Hà Nội.","我想把这个寄到河内。"],["Bao lâu thì nhận được?","多久能收到？"]],
+  vo:"ngân hàng=银行; tài khoản=账户; thẻ=卡; hộ chiếu=护照; giấy tờ=证件; ký tên=签名; bưu điện=邮局; gói hàng=包裹; phí=费用; biên lai=收据",
+  topic:["模拟一次去营业厅或银行办事，对方演柜员。","Đóng vai một lần đi làm thủ tục ở cửa hàng điện thoại hoặc ngân hàng, người dạy làm nhân viên."]},
+ {w:24,t:["复习和第三次阶段测试","Ôn tập và kiểm tra giai đoạn 3"],
+  pt:["把第 13–23 周的话题各讲 2 分钟，录音后找出自己最常错的三个地方。","Mỗi chủ đề của tuần 13–23 nói 2 phút, ghi âm rồi tìm ra ba lỗi mình hay mắc nhất."],
+  ph:[],vo:"",topic:null}
 ];
 const P3_HOW=["每晚的一对一改成对话：每天一个话题，先讲 2 分钟并录音，对方听完再纠正。每周安排一顿只说越南语的晚饭。教材继续按课往下学，占“新内容”那 30 分钟。",
  "Buổi một kèm một chuyển sang hội thoại: mỗi ngày một chủ đề, người học nói 2 phút và ghi âm, người dạy nghe xong mới sửa. Mỗi tuần có một bữa tối chỉ nói tiếng Việt. Giáo trình vẫn học tiếp từng bài trong 30 phút “bài mới”."];
 
+/* 第 25–48 周 */
 const P4=[
- [25,28,"工作基础：公司、职责、会议","Cơ bản về công việc: công ty, nhiệm vụ, cuộc họp",[["Công ty anh làm về …","我们公司做……"],["Anh phụ trách …","我负责……"],["Mình họp lúc mấy giờ?","我们几点开会？"],["Gửi anh qua Zalo nhé.","用 Zalo 发给我吧。"]]],
- [29,32,"报价和谈价","Báo giá và thương lượng",[["Gửi giúp anh báo giá.","请把报价发给我。"],["Giá sỉ là bao nhiêu?","批发价是多少？"],["Số lượng tối thiểu là bao nhiêu?","最低起订量是多少？"],["Giá này cao quá, giảm được không?","这个价太高，能降吗？"]]],
- [33,36,"订单、交货、物流","Đơn hàng, giao hàng, vận chuyển",[["Khi nào giao hàng được?","什么时候能交货？"],["Giao trễ ba ngày rồi.","已经晚了三天。"],["Phí vận chuyển ai chịu?","运费谁承担？"],["Hàng bị lỗi, đổi được không?","货有问题，可以换吗？"]]],
- [37,40,"付款、发票、合同","Thanh toán, hóa đơn, hợp đồng",[["Thanh toán bằng chuyển khoản.","转账付款。"],["Đặt cọc bao nhiêu phần trăm?","定金付百分之多少？"],["Xuất hóa đơn VAT giúp anh.","请开增值税发票。"],["Mình ký hợp đồng nhé.","我们签合同吧。"]]],
- [41,44,"开会和书面沟通","Họp và trao đổi bằng văn bản",[["Anh xác nhận lại nhé.","我再确认一下。"],["Ý anh là …","我的意思是……"],["Mình chốt như vậy nhé.","就这么定了。"],["Có gì anh báo lại sau.","有情况我再告诉你。"]]],
- [45,48,"模拟谈判和年终测试","Đàm phán thử và kiểm tra cuối năm",[]]
+ {a:25,b:28,t:["工作基础：公司、职责、会议","Cơ bản về công việc: công ty, nhiệm vụ, cuộc họp"],
+  ph:[["Công ty anh làm về …","我们公司做……"],["Anh phụ trách …","我负责……"],["Anh làm bên bộ phận kỹ thuật.","我在技术部门。"],["Mình họp lúc mấy giờ?","我们几点开会？"],["Hôm nay anh có cuộc họp lúc ba giờ.","今天三点我有个会。"],["Việc này ai phụ trách?","这件事谁负责？"],["Gửi anh qua Zalo nhé.","用 Zalo 发给我吧。"],["Anh xin phép nghỉ một ngày.","我想请一天假。"]],
+  vo:"văn phòng=办公室; đồng nghiệp=同事; sếp=上司; nhân viên=员工; khách hàng=客户; nhà cung cấp=供应商; cuộc họp=会议; dự án=项目; kế hoạch=计划; báo cáo=报告; hạn chót=截止日期; bộ phận=部门",
+  role:["对方演新同事。你介绍公司、自己的职责和这周的安排。","Người dạy làm đồng nghiệp mới. Người học giới thiệu công ty, nhiệm vụ của mình và kế hoạch tuần này."]},
+ {a:29,b:32,t:["报价和谈价","Báo giá và thương lượng"],
+  ph:[["Gửi giúp anh báo giá.","请把报价发给我。"],["Giá sỉ là bao nhiêu?","批发价是多少？"],["Số lượng tối thiểu là bao nhiêu?","最低起订量是多少？"],["Giá này đã bao gồm thuế chưa?","这个价含税了吗？"],["Mua nhiều có giảm giá không?","买得多有折扣吗？"],["Giá này cao quá, giảm được không?","这个价太高，能降吗？"],["Để anh suy nghĩ thêm.","我再考虑一下。"],["Anh cần so sánh với bên khác.","我需要和别家比较一下。"]],
+  vo:"báo giá=报价; giá sỉ=批发价; giá lẻ=零售价; giảm giá=降价; chiết khấu=折扣; số lượng=数量; tối thiểu=最低; thuế=税; mẫu=样品; chất lượng=质量; thương lượng=谈判; lợi nhuận=利润",
+  role:["对方演供应商，先报一个价。你问清起订量和是否含税，再还一次价。","Người dạy làm nhà cung cấp và đưa ra một mức giá. Người học hỏi rõ số lượng tối thiểu, đã gồm thuế chưa, rồi trả giá một lần."]},
+ {a:33,b:36,t:["订单、交货、物流","Đơn hàng, giao hàng, vận chuyển"],
+  ph:[["Anh muốn đặt một trăm cái.","我想订一百个。"],["Khi nào giao hàng được?","什么时候能交货？"],["Gửi anh mã vận đơn.","把运单号发给我。"],["Hàng tới kho chưa?","货到仓库了吗？"],["Giao trễ ba ngày rồi.","已经晚了三天。"],["Phí vận chuyển ai chịu?","运费谁承担？"],["Hàng thiếu hai thùng.","货少了两箱。"],["Hàng bị lỗi, đổi được không?","货有问题，可以换吗？"]],
+  vo:"đơn hàng=订单; đặt hàng=下单; giao hàng=交货; vận chuyển=运输; kho=仓库; tồn kho=库存; thùng=箱; mã vận đơn=运单号; hải quan=海关; nhập khẩu=进口; xuất khẩu=出口; đổi trả=退换",
+  role:["对方演物流客服，货晚到了三天。你问原因、新的到货时间和怎么补偿。","Người dạy làm nhân viên vận chuyển, hàng giao trễ ba ngày. Người học hỏi lý do, thời gian giao mới và cách bồi thường."]},
+ {a:37,b:40,t:["付款、发票、合同","Thanh toán, hóa đơn, hợp đồng"],
+  ph:[["Thanh toán bằng chuyển khoản.","转账付款。"],["Đặt cọc bao nhiêu phần trăm?","定金付百分之多少？"],["Anh đã chuyển khoản rồi, em kiểm tra giúp.","我已经转账了，你帮忙查一下。"],["Khi nào anh nhận được tiền?","我什么时候能收到钱？"],["Xuất hóa đơn VAT giúp anh.","请开增值税发票。"],["Điều khoản này anh chưa đồng ý.","这条条款我还不同意。"],["Hợp đồng có hiệu lực từ khi nào?","合同从什么时候生效？"],["Mình ký hợp đồng nhé.","我们签合同吧。"]],
+  vo:"thanh toán=付款; chuyển khoản=转账; đặt cọc=定金; công nợ=账款; hóa đơn=发票; hợp đồng=合同; điều khoản=条款; ký=签; đóng dấu=盖章; hiệu lực=效力; phạt=罚款; hạn thanh toán=付款期限",
+  role:["对方演客户。两个人逐条过一份只有三条的简单合同：价格、交期、付款方式。","Người dạy làm khách hàng. Hai người đi qua từng điều của một hợp đồng đơn giản gồm ba điều: giá, thời gian giao, cách thanh toán."]},
+ {a:41,b:44,t:["开会和书面沟通","Họp và trao đổi bằng văn bản"],
+  ph:[["Anh có một câu hỏi.","我有一个问题。"],["Anh đồng ý.","我同意。"],["Anh không đồng ý.","我不同意。"],["Em nói rõ hơn được không?","能说得更清楚一点吗？"],["Ý anh là …","我的意思是……"],["Anh xác nhận lại nhé.","我再确认一下。"],["Mình chốt như vậy nhé.","就这么定了。"],["Anh sẽ gửi biên bản họp sau.","会后我发会议纪要。"]],
+  vo:"ý kiến=意见; đề xuất=提议; đồng ý=同意; xác nhận=确认; tiến độ=进度; vấn đề=问题; giải pháp=解决方案; kết quả=结果; biên bản=纪要; trả lời=回复; gấp=紧急; hoàn thành=完成",
+  role:["开一个 10 分钟的模拟周会：汇报进度，提一个问题，定下一步。会后用越南语写三行纪要，发到 Zalo。","Họp thử 10 phút như họp tuần: báo cáo tiến độ, nêu một vấn đề, chốt bước tiếp theo. Sau họp viết ba dòng biên bản bằng tiếng Việt và gửi qua Zalo."]},
+ {a:45,b:48,t:["模拟谈判和年终测试","Đàm phán thử và kiểm tra cuối năm"],ph:[],vo:"",
+  role:["每周一次 20 分钟的完整模拟：从寒暄、报价、还价，到确认交期和付款。录音，回听后列出卡住的词。","Mỗi tuần một buổi đàm phán thử 20 phút trọn vẹn: từ chào hỏi, báo giá, trả giá đến xác nhận giao hàng và thanh toán. Ghi âm, nghe lại và liệt kê những từ bị bí."]}
 ];
-const P4_HOW=["每四周一个工作主题。先把自己业务里的高频词列出来请对方翻译，再做角色扮演：对方演客户或供应商。书面部分靠互发 Zalo 消息来练。",
- "Bốn tuần một chủ đề công việc. Trước hết liệt kê các từ hay dùng trong công việc của mình và nhờ người dạy dịch, sau đó đóng vai: người dạy làm khách hàng hoặc nhà cung cấp. Phần viết thì luyện bằng cách nhắn Zalo cho nhau."];
+const P4_HOW=["每四周一个工作主题。先把自己业务里的高频词列出来请对方翻译，再做角色扮演。书面部分靠互发 Zalo 消息来练。",
+ "Bốn tuần một chủ đề công việc. Trước hết liệt kê các từ hay dùng trong công việc của mình và nhờ người dạy dịch, sau đó đóng vai. Phần viết thì luyện bằng cách nhắn Zalo cho nhau."];
+
+/* 语法 */
+const GRAM=[
+ ["语序和中文一样：主语、动词、宾语。","Trật tự câu giống tiếng Trung: chủ ngữ, động từ, tân ngữ.",[["Anh ăn cơm.","我吃饭。"]]],
+ ["修饰语放在名词后面，和中文相反。","Từ bổ nghĩa đứng sau danh từ, ngược với tiếng Trung.",[["áo mới","新衣服"],["nhà của anh","我的房子"]]],
+ ["名词判断句用 là；形容词做谓语时不用 là。","Câu giới thiệu với danh từ dùng “là”; tính từ làm vị ngữ thì không dùng “là”.",[["Anh là người Trung Quốc.","我是中国人。"],["Món này ngon.","这道菜好吃。"]]],
+ ["数词和名词之间要加量词：cái 用于物品，con 用于动物，ly 是杯，tô 是碗，chai 是瓶。","Giữa số từ và danh từ có loại từ: “cái” cho đồ vật, “con” cho con vật, và “ly”, “tô”, “chai”.",[["một cái áo","一件衣服"],["hai ly cà phê","两杯咖啡"]]],
+ ["否定用 không，放在动词或形容词前面。","Phủ định dùng “không”, đặt trước động từ hoặc tính từ.",[["Anh không hiểu.","我不懂。"]]],
+ ["是非问句用 có … không?，回答 có 或 không。","Câu hỏi có–không dùng “có … không?”, trả lời “có” hoặc “không”.",[["Anh có khỏe không?","你好吗？"]]],
+ ["时间靠时间词和 đã、đang、sẽ 表达，动词本身不变。","Thời gian thể hiện bằng từ chỉ thời gian và “đã”, “đang”, “sẽ”; động từ không đổi.",[["Mai anh đi Hà Nội.","明天我去河内。"]]],
+ ["表示程度：rất 放在形容词前，quá 和 lắm 放在后面。","Chỉ mức độ: “rất” đứng trước tính từ, “quá” và “lắm” đứng sau.",[["rất ngon","很好吃"],["ngon quá","太好吃了"],["ngon lắm","很好吃"]]]
+];
+
+/* 数字、钱、时间 */
+const NUMS="0=không; 1=một; 2=hai; 3=ba; 4=bốn; 5=năm; 6=sáu; 7=bảy; 8=tám; 9=chín; 10=mười; 11=mười một; 15=mười lăm; 20=hai mươi; 21=hai mươi mốt; 25=hai mươi lăm; 100=một trăm; 1.000=một ngàn; 10.000=mười ngàn; 100.000=một trăm ngàn; 1.000.000=một triệu";
+const NUM_RULES=[
+ ["15、25 里的 5 读 lăm；21、31 里的 1 读 mốt。","Số 5 trong 15, 25 đọc là “lăm”; số 1 trong 21, 31 đọc là “mốt”."],
+ ["南部说 ngàn，北部说 nghìn，都是一千。","Miền Nam nói “ngàn”, miền Bắc nói “nghìn”."],
+ ["报价时常省掉 ngàn：năm chục 是 5 万盾，hai trăm 是 20 万盾。","Khi nói giá, người ta hay bỏ chữ “ngàn”: “năm chục” là 50.000 đồng, “hai trăm” là 200.000 đồng."],
+ ["rưỡi 表示一半：một triệu rưỡi 是 150 万，bảy giờ rưỡi 是七点半。","“rưỡi” là một nửa: “một triệu rưỡi” là 1.500.000, “bảy giờ rưỡi” là 7 giờ 30."],
+ ["星期从周日算第一天，所以 thứ Hai（第二）是周一，thứ Bảy（第七）是周六，周日是 Chủ nhật。","Tuần tính Chủ nhật là ngày đầu, nên thứ Hai là ngày thứ hai của tuần, thứ Bảy là ngày thứ bảy."],
+ ["月份是 tháng 加数字：tháng Một 是一月，tháng Mười Hai 是十二月。日期先说日再说月：ngày 5 tháng 2。","Tháng là “tháng” + số: tháng Một, tháng Mười Hai. Ngày nói trước tháng: ngày 5 tháng 2."]
+];
+const TIME_PH=[["Mấy giờ rồi?","几点了？"],["Bảy giờ sáng.","早上七点。"],["Bảy giờ rưỡi.","七点半。"],["Bảy giờ mười lăm.","七点十五。"],["Thứ Hai, thứ Ba, thứ Tư, thứ Năm, thứ Sáu, thứ Bảy, Chủ nhật.","周一到周日。"],["Tuần này, tuần sau, tuần trước.","这周、下周、上周。"]];
+
+/* 汉越词 */
+const HV=[
+ ["kinh","经","kinh tế=经济; kinh doanh=经营; kinh nghiệm=经验"],
+ ["học","学","học sinh=学生; đại học=大学; khoa học=科学"],
+ ["quốc","国","quốc gia=国家; Trung Quốc=中国; quốc tế=国际"],
+ ["điện","电","điện thoại=电话; điện tử=电子; điện ảnh=电影"],
+ ["thị","市","thị trường=市场; thành thị=城市; siêu thị=超市"],
+ ["hợp","合","hợp đồng=合同; hợp tác=合作; hợp lý=合理"],
+ ["sản","产","sản phẩm=产品; sản xuất=生产; tài sản=财产"],
+ ["quản","管","quản lý=管理; bảo quản=保管"],
+ ["ý","意","ý kiến=意见; chú ý=注意; đồng ý=同意; ý nghĩa=意义"],
+ ["công","公、工","công ty=公司; công cộng=公共; công nhân=工人"]
+];
+const HV_HOW=["越南语里有很大一部分词来自汉语，读音和中文有规律地对应。认得一个字，就能带出一串词；听到生词时先猜猜它是哪两个汉字。",
+ "Tiếng Việt có một phần lớn từ gốc Hán, cách đọc tương ứng khá đều với tiếng Trung. Biết một chữ là suy ra được cả chuỗi từ; gặp từ mới thì thử đoán xem đó là hai chữ Hán nào."];
+const HV_WARN=["也有意思变了的词，不能全靠猜：bác sĩ 字面是“博士”，意思是医生；tử tế 字面是“仔细”，意思是为人厚道；văn phòng 字面是“文房”，意思是办公室。",
+ "Cũng có từ đã đổi nghĩa, không thể chỉ đoán: “bác sĩ” (博士) là người chữa bệnh; “tử tế” (仔细) là tốt bụng; “văn phòng” (文房) là nơi làm việc."];
+
+/* 南北用词 */
+const NS=[["一千","ngàn","nghìn"],["贵","mắc","đắt"],["转弯","quẹo","rẽ"],["杯子","ly","cốc"],["碗","tô, chén","bát"],["香菜","ngò","rau mùi"],["坏了","hư","hỏng"],["空调","máy lạnh","điều hòa"],["迟、晚","trễ","muộn"],["脏","dơ","bẩn"],["胖","mập","béo"],["瘦","ốm","gầy"],["生病","bệnh","ốm"],["猪","heo","lợn"],["勺子","muỗng","thìa"],["雨伞","dù","ô"],["汽车","xe hơi","ô tô"],["爸妈","ba má","bố mẹ"],["叫（人）","kêu","gọi"],["菠萝","thơm","dứa"]];
+const NS_HOW=["教材和翻译软件多用北部说法，胡志明市日常用南部说法。两边互相都听得懂，你跟着身边的人说南部的就行。注意 ốm：在南部是瘦，在北部是生病。",
+ "Giáo trình và ứng dụng dịch thường dùng từ miền Bắc, còn ở TP. Hồ Chí Minh thì dùng từ miền Nam. Hai miền đều hiểu nhau, cứ nói theo người xung quanh. Chú ý chữ “ốm”: miền Nam là gầy, miền Bắc là bị bệnh."];
+
+/* 工具 */
+const ANKI=[
+ ["一张卡一句话，不做单个词的卡片。","Mỗi thẻ một câu, không làm thẻ từ đơn."],
+ ["正面中文，背面越南语，加上对方的录音。","Mặt trước tiếng Trung, mặt sau tiếng Việt, kèm ghi âm của người dạy."],
+ ["每天新卡不超过 10 张，先复习旧卡。","Mỗi ngày không quá 10 thẻ mới, ôn thẻ cũ trước."],
+ ["回答时出声说出来，不要只在心里想。","Khi trả lời thì nói thành tiếng, đừng chỉ nghĩ trong đầu."],
+ ["总是答错的卡片，改成更短的句子重做。","Thẻ nào hay sai thì làm lại bằng câu ngắn hơn."]
+];
+const REVIEW=[
+ ["这周哪句话在外面真的用上了？","Tuần này câu nào đã dùng được ngoài đời?"],
+ ["哪几个音还是读不准？","Những âm nào vẫn đọc chưa chuẩn?"],
+ ["下周最想学会说什么？","Tuần sau muốn nói được điều gì nhất?"]
+];
 
 const TONE_REF=[
  ["a","ngang","平声","高而平，像普通话一声，稍低","Cao và bằng"],
@@ -395,6 +589,13 @@ const say=(s,cls)=>`<button class="say${cls?" "+cls:""}" lang="vi" data-say="${e
 const drill=s=>s?`<div class="drill">${s.split(" · ").map(x=>say(x)).join('<span class="sep">/</span>')}</div>`:"";
 const box=(id,label)=>`<label class="mg"><input type="checkbox" data-id="${id}"${S.done[id]?" checked":""} aria-label="${esc(label)}"><span>${label}</span></label>`;
 const phrases=a=>a.length?`<ul class="ph">${a.map(p=>`<li>${say(p[0])}<span class="zh" lang="zh-CN">${p[1]}</span></li>`).join("")}</ul>`:"";
+const LB={task:["本周任务","Việc của tuần"],pt:["要点","Điểm chính"],topic:["口语话题","Chủ đề nói"],role:["角色扮演","Đóng vai"],vocab:["词汇","Từ vựng"],dlg:["对话","Hội thoại"],tip:["常见错误","Lỗi hay gặp"]};
+const V=s=>s.split("; ").map(x=>{const i=x.indexOf("=");return [x.slice(0,i),x.slice(i+1)]});
+const chips=(s,flip)=>`<div class="vs">${V(s).map(v=>flip?`<span class="v f"><i>${v[0]}</i>${say(v[1])}</span>`:`<span class="v">${say(v[0])}<i lang="zh-CN">${v[1]}</i></span>`).join("")}</div>`;
+const vocab=(s,open)=>s?`<details${open?" open":""}><summary>${t(LB.vocab)} ${V(s).length}</summary>${chips(s)}</details>`:"";
+const dlg=(d,note,open)=>d&&d.length?`<details${open?" open":""}><summary>${t(LB.dlg)}</summary><div class="dl">${d.map(l=>`<p><b>${l[0]}</b><span>${say(l[1])}<span class="zh" lang="zh-CN">${l[2]}</span></span></p>`).join("")}${note?`<span class="note">${t(note)}</span>`:""}</div></details>`:"";
+const info=(lb,x)=>x?`<p class="pt"><b>${t(lb)}</b>${t(x)}</p>`:"";
+const th=(...c)=>`<thead><tr>${c.map(x=>`<th>${x}</th>`).join("")}</tr></thead>`;
 const IDS=[];
 
 function render(){
@@ -441,7 +642,7 @@ function render(){
   <ol class="steps">${STEPS.map(r=>`<li>${t(r)}</li>`).join("")}</ol>`;
   let dn=0;
   P1.forEach(wk=>{
-    h+=`<h3><span class="wk">${f(UI.week,{n:wk.w})}</span>${S.lang?wk.vi:wk.zh}</h3><ul class="rows">`;
+    h+=`<h3><span class="wk">${f(UI.week,{n:wk.w})}</span>${S.lang?wk.vi:wk.zh}</h3>${info(LB.tip,P1_TIP[wk.w])}<ul class="rows">`;
     wk.d.forEach(d=>{dn++;const id="d"+dn;IDS.push(id);
       h+=`<li class="row${dn===n?" now":""}${d[3]===2?" off":""}${S.done[id]?" done":""}">${box(id,dn)}<span class="tt">${d[S.lang]}</span><span class="dt">${fmt(dayDate(dn))}</span>${drill(d[2])}</li>`});
     h+=`</ul>`;
@@ -450,24 +651,23 @@ function render(){
 
   /* 第 5–12 周 */
   h+=`<section class="sheet" id="p2"><h2>${f(UI.weeks,{a:5,b:12})}${S.lang?": tình huống thiết yếu":"：生存场景"}</h2><p>${t(P2_HOW)}</p><p class="note">${t(P2_PRON)}</p><ul class="rows">`;
-  P2.forEach(w=>{const id="w"+w[0];IDS.push(id);
-    h+=`<li class="row${w[0]===curW?" now":""}${S.done[id]?" done":""}">${box(id,w[0])}<span class="tt">${w[1+S.lang]}</span><span class="dt">${range(w[0],w[0])}</span>${phrases(w[3])}</li>`});
+  P2.forEach(w=>{const id="w"+w.w;IDS.push(id);const cur=w.w===curW;
+    h+=`<li class="row${cur?" now":""}${S.done[id]?" done":""}">${box(id,w.w)}<span class="tt">${t(w.t)}</span><span class="dt">${range(w.w,w.w)}</span>${phrases(w.ph)}${vocab(w.vo,cur)}${dlg(w.dl,w.note,cur)}${info(LB.task,w.task)}</li>`});
   h+=`</ul></section>`;
 
   /* 第 13–24 周 */
   h+=`<section class="sheet" id="p3"><h2>${f(UI.weeks,{a:13,b:24})}${S.lang?": giao tiếp hằng ngày":"：日常对话"}</h2><p>${t(P3_HOW)}</p><ul class="rows">`;
-  P3.forEach(w=>{const id="w"+w[0];IDS.push(id);
-    h+=`<li class="row${w[0]===curW?" now":""}${S.done[id]?" done":""}">${box(id,w[0])}<span class="tt">${w[1+S.lang]}</span><span class="dt">${range(w[0],w[0])}</span>${w[3]?phrases([[w[3],w[4]]]):""}</li>`});
+  P3.forEach(w=>{const id="w"+w.w;IDS.push(id);const cur=w.w===curW;
+    h+=`<li class="row${cur?" now":""}${S.done[id]?" done":""}">${box(id,w.w)}<span class="tt">${t(w.t)}</span><span class="dt">${range(w.w,w.w)}</span>${info(LB.pt,w.pt)}${phrases(w.ph)}${vocab(w.vo,cur)}${info(LB.topic,w.topic)}</li>`});
   h+=`</ul></section>`;
 
   /* 第 25–48 周 */
   h+=`<section class="sheet" id="p4"><h2>${f(UI.weeks,{a:25,b:48})}${S.lang?": tiếng Việt trong công việc":"：工作越南语"}</h2><p>${t(P4_HOW)}</p><ul class="rows">`;
-  P4.forEach(b=>{const id="b"+b[0];IDS.push(id);
-    h+=`<li class="row${curW>=b[0]&&curW<=b[1]?" now":""}${S.done[id]?" done":""}">${box(id,b[0]+"–"+b[1])}<span class="tt">${b[2+S.lang]}</span><span class="dt">${range(b[0],b[1])}</span>${phrases(b[4])}</li>`});
+  P4.forEach(b=>{const id="b"+b.a;IDS.push(id);const cur=curW>=b.a&&curW<=b.b;
+    h+=`<li class="row${cur?" now":""}${S.done[id]?" done":""}">${box(id,b.a+"–"+b.b)}<span class="tt">${t(b.t)}</span><span class="dt">${range(b.a,b.b)}</span>${phrases(b.ph)}${vocab(b.vo,cur)}${info(LB.role,b.role)}</li>`});
   h+=`</ul></section>`;
 
   /* 速查 */
-  const th=(...c)=>`<thead><tr>${c.map(x=>`<th>${x}</th>`).join("")}</tr></thead>`;
   h+=`<section class="sheet" id="ref"><h2>${S.lang?"Bảng tra phát âm":"发音速查"}</h2><p class="note">${t(REF_NOTE)}</p>
   <h3>${S.lang?"Sáu thanh điệu":"六个声调"}</h3><div class="scroll"><table>${th(t(UI.letter),S.lang?"Tên":"名称",t(UI.hint))}<tbody>
   ${TONE_REF.map(x=>`<tr><td class="k">${say(x[0])}</td><td>${S.lang?"thanh "+x[1]:x[2]+" "+x[1]}</td><td>${x[3+S.lang]}</td></tr>`).join("")}</tbody></table></div>
@@ -477,6 +677,36 @@ function render(){
   ${CONS.map(x=>`<tr><td class="k" lang="vi">${x[0]}</td><td class="ex">${x[1].split(" · ").map(y=>say(y)).join('<span class="sep">/</span>')}</td><td>${x[2+S.lang]}</td></tr>`).join("")}</tbody></table></div>
   <h3>${S.lang?"Cách xưng hô":"称呼"}</h3><p>${S.lang?"Tiếng Việt chọn từ xưng hô theo tuổi và quan hệ. Mình lớn tuổi hơn thì xưng “anh”, gọi người kia là “em”; người kia lớn tuổi hơn thì xưng “em”, gọi “anh” hoặc “chị”.":"越南语按年龄和关系选称呼。你比对方大，就自称 anh、称对方 em；对方比你大，就自称 em、称对方 anh 或 chị。"}</p>
   <div class="scroll"><table>${th(t(UI.word),t(UI.use))}<tbody>${PRON.map(x=>`<tr><td class="k">${x[0].split(", ").map(y=>say(y)).join(", ")}</td><td>${x[1+S.lang]}</td></tr>`).join("")}</tbody></table></div></section>`;
+
+  /* 语法 */
+  h+=`<section class="sheet" id="gram"><h2>${S.lang?"Tám điểm ngữ pháp đủ dùng":"八条够用的语法"}</h2>
+  <p>${S.lang?"Ngữ pháp tiếng Việt không có chia động từ, không có giống và số. Nắm tám điểm này là đủ để đặt câu trong nửa năm đầu.":"越南语没有动词变位，没有性和数的变化。掌握这八条，前半年造句就够用了。"}</p>
+  <ol class="steps gram">${GRAM.map(g=>`<li>${g[S.lang]}${phrases(g[2])}</li>`).join("")}</ol></section>`;
+
+  /* 数字 */
+  h+=`<section class="sheet" id="num"><h2>${S.lang?"Số, tiền và thời gian":"数字、钱和时间"}</h2>
+  <p>${S.lang?"Giá tiền ở Việt Nam toàn số lớn, nên nghe và nói số là kỹ năng dùng nhiều nhất mỗi ngày.":"越南的价钱都是大数字，所以听数字、说数字是每天用得最多的本事。"}</p>
+  ${chips(NUMS,1)}
+  <ul class="plain">${NUM_RULES.map(r=>`<li>${t(r)}</li>`).join("")}</ul>
+  <h3>${S.lang?"Giờ và ngày":"钟点和日期"}</h3>${phrases(TIME_PH)}</section>`;
+
+  /* 汉越词 */
+  h+=`<section class="sheet" id="hv"><h2>${S.lang?"Từ Hán Việt":"汉越词：中文母语者的捷径"}</h2><p>${t(HV_HOW)}</p>
+  <div class="scroll"><table>${th(S.lang?"Âm Hán Việt":"汉越音",S.lang?"Từ":"带出的词")}<tbody>
+  ${HV.map(x=>`<tr><td class="k">${say(x[0])} <i class="han" lang="zh-CN">${x[1]}</i></td><td>${chips(x[2])}</td></tr>`).join("")}</tbody></table></div>
+  <p class="note">${t(HV_WARN)}</p></section>`;
+
+  /* 南北 */
+  h+=`<section class="sheet" id="ns"><h2>${S.lang?"Từ miền Nam và miền Bắc":"南部和北部的用词"}</h2><p>${t(NS_HOW)}</p>
+  <div class="scroll"><table>${th(S.lang?"Nghĩa tiếng Trung":"意思",S.lang?"Miền Nam":"南部",S.lang?"Miền Bắc":"北部")}<tbody>
+  ${NS.map(x=>`<tr><td lang="zh-CN">${x[0]}</td><td>${x[1].split(", ").map(y=>say(y)).join(", ")}</td><td class="north" lang="vi">${x[2]}</td></tr>`).join("")}</tbody></table></div></section>`;
+
+  /* 工具 */
+  h+=`<section class="sheet" id="tools"><h2>${S.lang?"Thẻ Anki và tổng kết tuần":"Anki 卡片和每周复盘"}</h2>
+  <h3>${S.lang?"Cách làm thẻ Anki":"Anki 卡片怎么做"}</h3><ul class="plain">${ANKI.map(r=>`<li>${t(r)}</li>`).join("")}</ul>
+  <h3>${S.lang?"Ba câu hỏi tổng kết tuần":"每周复盘的三个问题"}</h3>
+  <p>${S.lang?"Ngày thứ sáu của mỗi tuần dành 10 phút, hai người cùng trả lời:":"每周第六天花 10 分钟，两个人一起回答："}</p>
+  <ol class="steps">${REVIEW.map(r=>`<li>${t(r)}</li>`).join("")}</ol></section>`;
 
   /* 测试 */
   h+=`<section class="sheet" id="test"><h2>${S.lang?"Kiểm tra cuối mỗi giai đoạn":"阶段测试"}</h2><p>${S.lang?"Đạt cả ba mục thì sang giai đoạn sau. Chưa đạt thì học thêm một tuần rồi kiểm tra lại, đừng vội đi tiếp.":"三项都过了再进下一段。没过就多学一周再测，不要硬往前走。"}</p><div class="tests">`;
